@@ -1,0 +1,10 @@
+{
+  "block_size": 16,
+  "d_model": 64,
+  "dropout": 0.0,
+  "head_dim": 16,
+  "mlp_hidden": 256,
+  "n_head": 4,
+  "n_layer": 2,
+  "vocab_size": 65
+}

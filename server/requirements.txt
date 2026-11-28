@@ -1,0 +1,4 @@
+# TransformerXR tinyGPT simulation server dependencies
+numpy>=2.0.0
+pytest>=8.0.0
+torch==2.15.0+cpu

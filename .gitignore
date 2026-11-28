@@ -1,0 +1,30 @@
+# Unity generated & cache folders
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+*.csproj
+*.sln
+*.user
+*.unityproj
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Large binaries & local environments
+Assets/_Project/Builds/*.apk
+Assets/_Project/Builds/*.apk.meta
+Assets/_Project/Builds/*.mp4
+Assets/_Project/Builds/*.mp4.meta
+server/.venv/
+**/__pycache__/
+.pytest_cache/
+~/

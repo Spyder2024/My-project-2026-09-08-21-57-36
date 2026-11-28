@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "transformerxr-server"
+version = "0.1.0"
+description = "TransformerXR tinyGPT Simulation Server and Trace Emitter"
+authors = [{ name = "TransformerXR Lead Engineer" }]
+dependencies = [
+    "numpy>=2.0.0",
+    "pytest>=8.0.0",
+    "torch==2.15.0+cpu",
+]
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

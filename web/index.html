@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TransformerXR — Interactive 3D GPT Architecture Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#explorer" class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-name">Transformer<span>XR</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#explorer">Live 3D Explorer</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#specs">Model Specs</a>
+        <a href="#downloads">Downloads</a>
+      </nav>
+      <button id="fullscreen-btn" class="btn-outline" title="Toggle Fullscreen">
+        Fullscreen
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero & Embedded Interactive 3D Canvas -->
+    <section id="explorer" class="hero-section">
+      <div class="hero-header">
+        <div class="pill-badge">Real-Time Neural Simulation · Unity WebGL 2.0</div>
+        <h1>Interactive 7-Station Transformer Theater</h1>
+        <p>
+          Explore every tensor, attention head, GELU activation, and softmax probability inside a real
+          trained GPT-style language model (<code>tinyGPT</code>) in real-time 3D.
+        </p>
+      </div>
+
+      <div id="unity-wrapper" class="unity-wrapper">
+        <canvas id="unity-canvas" tabindex="-1"></canvas>
+
+        <!-- Loading & Audio Unlock Overlay -->
+        <div id="unity-overlay" class="unity-overlay">
+          <div class="overlay-card">
+            <div class="overlay-badge">7-STATION 3D THEATER</div>
+            <h2>TransformerXR Explorer</h2>
+            <p id="loading-status">Initializing WebGL 2.0 runtime and neural trace...</p>
+            <div class="progress-track">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <div class="progress-meta">
+              <span id="progress-pct">0%</span>
+              <span>Indian English Neural Narration · Offline Trace Ready</span>
+            </div>
+            <button id="launch-btn" class="btn-primary" disabled>
+              Loading 3D Engine...
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- tinyGPT Specification Cards -->
+    <section id="specs" class="section">
+      <div class="section-header">
+        <h2>tinyGPT Model Specifications</h2>
+        <p>Every visualization is driven by real weights exported from PyTorch and verified in pure NumPy.</p>
+      </div>
+      <div class="specs-grid">
+        <div class="spec-card" style="--accent: #FBBF24;">
+          <div class="spec-value">2 Layers</div>
+          <div class="spec-label">Transformer Decoder Blocks</div>
+        </div>
+        <div class="spec-card" style="--accent: #2DD4BF;">
+          <div class="spec-value">64 d_model</div>
+          <div class="spec-label">Embedding &amp; Residual Width</div>
+        </div>
+        <div class="spec-card" style="--accent: #A78BFA;">
+          <div class="spec-value">4 Heads</div>
+          <div class="spec-label">Causal Multi-Head Self-Attention</div>
+        </div>
+        <div class="spec-card" style="--accent: #F472B6;">
+          <div class="spec-value">16 Tokens</div>
+          <div class="spec-label">Autoregressive Context Window</div>
+        </div>
+        <div class="spec-card" style="--accent: #FB923C;">
+          <div class="spec-value">109,505</div>
+          <div class="spec-label">Trainable Float32 Parameters</div>
+        </div>
+        <div class="spec-card" style="--accent: #34D399;">
+          <div class="spec-value">&lt; 0.001</div>
+          <div class="spec-label">NumPy vs PyTorch Max Parity Error</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10-Module Breakdown Grid -->
+    <section id="architecture" class="section">
+      <div class="section-header">
+        <h2>10-Module Interactive Curriculum</h2>
+        <p>Click any station inside the 3D Explorer or use the bottom navigation bar to inspect each stage.</p>
+      </div>
+      <div class="modules-grid">
+        <div class="module-card" style="--accent: #FBBF24;">
+          <span class="mod-num">01</span>
+          <h3>Prompt Tokenizer</h3>
+          <p>Splits input prompt into 65-vocab character token IDs at Station 1.</p>
+        </div>
+        <div class="module-card" style="--accent: #2DD4BF;">
+          <span class="mod-num">02</span>
+          <h3>Token &amp; Positional Embeddings</h3>
+          <p>Maps token IDs into 64-D vectors summed with positional wave signals.</p>
+        </div>
+        <div class="module-card" style="--accent: #A78BFA;">
+          <span class="mod-num">03</span>
+          <h3>Layer 0 Q, K, V Projections</h3>
+          <p>Projects normalized residual vectors into Query, Key, and Value matrices.</p>
+        </div>
+        <div class="module-card" style="--accent: #A78BFA;">
+          <span class="mod-num">04</span>
+          <h3>Multi-Head Causal Attention</h3>
+          <p>Computes 4 parallel scaled dot-product attention heatmaps with causal masking.</p>
+        </div>
+        <div class="module-card" style="--accent: #F472B6;">
+          <span class="mod-num">05</span>
+          <h3>MLP Expansion &amp; GELU</h3>
+          <p>Expands 64-D to 256-D (16×16 3D grid) through smooth GELU non-linearity.</p>
+        </div>
+        <div class="module-card" style="--accent: #FDE047;">
+          <span class="mod-num">06</span>
+          <h3>Residual Stream Highway</h3>
+          <p>Carries additive skip connections and LayerNorm across all transformer blocks.</p>
+        </div>
+        <div class="module-card" style="--accent: #FB923C;">
+          <span class="mod-num">07</span>
+          <h3>Layer 1 Deep Block</h3>
+          <p>Refines contextual representations through a second full attention + MLP pass.</p>
+        </div>
+        <div class="module-card" style="--accent: #34D399;">
+          <span class="mod-num">08</span>
+          <h3>Logits Unembedding Ring</h3>
+          <p>Projects the final 64-D state onto all 65 vocabulary characters.</p>
+        </div>
+        <div class="module-card" style="--accent: #34D399;">
+          <span class="mod-num">09</span>
+          <h3>Softmax &amp; Top-5 Sampling</h3>
+          <p>Applies temperature scaling and softmax to sample the next character.</p>
+        </div>
+        <div class="module-card" style="--accent: #E2E8F0;">
+          <span class="mod-num">10</span>
+          <h3>Autoregressive Output Loop</h3>
+          <p>Appends the sampled token to the context window and repeats generation.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Downloads Section -->
+    <section id="downloads" class="section">
+      <div class="section-header">
+        <h2>Native Builds &amp; Source</h2>
+        <p>Run TransformerXR natively on Android smartphones, Meta Quest 3 VR headsets, or inspect the source.</p>
+      </div>
+      <div class="downloads-grid">
+        <a href="../Assets/_Project/Builds/TransformerXR-Phone.apk" download class="download-card" style="--accent: #2DD4BF;">
+          <div class="dl-tag">ANDROID PHONE / TABLET</div>
+          <h3>TransformerXR-Phone.apk</h3>
+          <p>Non-VR mobile build with touch drag-pan, pinch-to-zoom, and bundled offline trace.</p>
+          <span class="dl-cta">Download APK (ARM64) &rarr;</span>
+        </a>
+        <a href="../Assets/_Project/Builds/TransformerXR-dev.apk" download class="download-card" style="--accent: #A78BFA;">
+          <div class="dl-tag">META QUEST 3 VR</div>
+          <h3>TransformerXR-dev.apk</h3>
+          <p>Full 6-DoF OpenXR stereoscopic VR build with 72 Hz Fixed Foveated Rendering.</p>
+          <span class="dl-cta">Download Quest APK &rarr;</span>
+        </a>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="download-card" style="--accent: #FBBF24;">
+          <div class="dl-tag">SOURCE &amp; PYTHON SERVER</div>
+          <h3>GitHub Repository</h3>
+          <p>Pure NumPy tinyGPT engine, TCP trace emitter, Unity C# stations, and verification suite.</p>
+          <span class="dl-cta">View Repository &rarr;</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>TransformerXR · Interactive 3D &amp; VR Transformer Architecture Simulator</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
