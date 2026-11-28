@@ -79,17 +79,27 @@ public sealed class AudioNarrator : MonoBehaviour
         string baseName = System.IO.Path.GetFileNameWithoutExtension(clipFileName);
         if (!_clipCache.TryGetValue(baseName, out clip))
         {
+            // Runtime builds (WebGL, Android Phone, Quest 3): load from Assets/_Project/Resources/Narration/
+            clip = Resources.Load<AudioClip>($"Narration/{baseName}");
+
 #if UNITY_EDITOR
-            string pathMp3 = $"Assets/_Project/Audio/Narration/{baseName}.mp3";
-            string pathWav = $"Assets/_Project/Audio/Narration/{baseName}.wav";
-            clip = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>(pathMp3) 
-                ?? UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>(pathWav);
+            if (clip == null)
+            {
+                string pathMp3 = $"Assets/_Project/Audio/Narration/{baseName}.mp3";
+                string pathWav = $"Assets/_Project/Audio/Narration/{baseName}.wav";
+                clip = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>(pathMp3)
+                    ?? UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>(pathWav);
+            }
+#endif
             if (clip != null)
             {
                 _clipCache[baseName] = clip;
                 _clipCache[clipFileName] = clip;
             }
-#endif
+            else
+            {
+                Debug.LogWarning($"[AudioNarrator] Could not load AudioClip 'Narration/{baseName}' from Resources.");
+            }
         }
 
         if (clip != null)

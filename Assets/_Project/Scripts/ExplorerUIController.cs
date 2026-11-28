@@ -647,14 +647,14 @@ public sealed class ExplorerUIController : MonoBehaviour
             var border16 = new RectOffset(18, 18, 18, 18);
             var border8 = new RectOffset(8, 8, 8, 8);
 
-            _hudPanelStyle = new GUIStyle
+            _hudPanelStyle = new GUIStyle(GUI.skin.box)
             {
                 normal = { background = _bgTex },
                 border = border16,
                 padding = new RectOffset(20, 20, 12, 12)
             };
 
-            _inspectorPanelStyle = new GUIStyle
+            _inspectorPanelStyle = new GUIStyle(GUI.skin.box)
             {
                 normal = { background = _panelTex },
                 border = border16,
@@ -663,7 +663,7 @@ public sealed class ExplorerUIController : MonoBehaviour
 
             // Typography Specifications:
             // Module Title: 26px Bold (#FFFFFF)
-            _titleStyle = new GUIStyle
+            _titleStyle = new GUIStyle(GUI.skin.label)
             {
                 fontSize = 26,
                 fontStyle = FontStyle.Bold,
@@ -671,7 +671,7 @@ public sealed class ExplorerUIController : MonoBehaviour
             };
 
             // Station Focus Badge: 16px SemiBold (#38BDF8 bright sky blue)
-            _badgeStyle = new GUIStyle
+            _badgeStyle = new GUIStyle(GUI.skin.label)
             {
                 fontSize = 16,
                 fontStyle = FontStyle.Bold,
@@ -680,7 +680,7 @@ public sealed class ExplorerUIController : MonoBehaviour
             };
 
             // Section Headers: 15px Bold (#94A3B8)
-            _labelStyle = new GUIStyle
+            _labelStyle = new GUIStyle(GUI.skin.label)
             {
                 fontSize = 15,
                 fontStyle = FontStyle.Bold,
@@ -688,7 +688,7 @@ public sealed class ExplorerUIController : MonoBehaviour
             };
 
             // Body & Live Telemetry Values: 19px Regular/Medium (#F8FAFC)
-            _valueStyle = new GUIStyle
+            _valueStyle = new GUIStyle(GUI.skin.label)
             {
                 fontSize = 19,
                 fontStyle = FontStyle.Normal,
@@ -697,7 +697,7 @@ public sealed class ExplorerUIController : MonoBehaviour
             };
 
             // Formula: 18px Italic (#FDE047)
-            _formulaStyle = new GUIStyle
+            _formulaStyle = new GUIStyle(GUI.skin.label)
             {
                 fontSize = 18,
                 fontStyle = FontStyle.Italic,
@@ -706,7 +706,7 @@ public sealed class ExplorerUIController : MonoBehaviour
             };
 
             // Subtitle description: 18px Regular (#E2E8F0)
-            _subTitleStyle = new GUIStyle
+            _subTitleStyle = new GUIStyle(GUI.skin.label)
             {
                 fontSize = 18,
                 fontStyle = FontStyle.Normal,
@@ -715,7 +715,7 @@ public sealed class ExplorerUIController : MonoBehaviour
             };
 
             // Control Button Style: 18px Bold on #222736
-            _btnStyle = new GUIStyle
+            _btnStyle = new GUIStyle(GUI.skin.button)
             {
                 fontSize = 18,
                 fontStyle = FontStyle.Bold,
@@ -725,7 +725,7 @@ public sealed class ExplorerUIController : MonoBehaviour
                 hover = { background = _activeBtnTex, textColor = Color.white }
             };
 
-            _activeBtnStyle = new GUIStyle
+            _activeBtnStyle = new GUIStyle(GUI.skin.button)
             {
                 fontSize = 18,
                 fontStyle = FontStyle.Bold,
