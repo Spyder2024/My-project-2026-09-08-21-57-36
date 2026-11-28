@@ -15,7 +15,7 @@
     dataUrl: `${buildUrl}/unity-build.data.unityweb`,
     frameworkUrl: `${buildUrl}/unity-build.framework.js.unityweb`,
     codeUrl: `${buildUrl}/unity-build.wasm.unityweb`,
-    streamingAssetsUrl: "StreamingAssets",
+    streamingAssetsUrl: "unity-build/StreamingAssets",
     companyName: "TransformerXR",
     productName: "TransformerXR",
     productVersion: "1.0",
@@ -38,6 +38,16 @@
     } catch (_) {
       // Ignore if browser restricts early AudioContext creation
     }
+
+    // Also trigger user interaction event directly on the canvas so Unity's WEBAudio listener activates
+    try {
+      const evt = new MouseEvent("click", {
+        bubbles: true,
+        cancelable: true,
+        view: window,
+      });
+      canvas.dispatchEvent(evt);
+    } catch (_) {}
   }
 
   fullscreenBtn.addEventListener("click", () => {
