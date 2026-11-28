@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <!-- Top Navigation Bar -->
@@ -60,6 +60,65 @@
             <button id="launch-btn" class="btn-primary" disabled>
               Loading 3D Engine...
             </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive WebGL Companion HUD Controls -->
+      <div id="webgl-hud" class="webgl-hud-container">
+        <!-- Module Selectors (Pills) -->
+        <div class="hud-pills-row">
+          <button class="hud-pill active" data-mod="0" title="Full Theater Overview">Overview</button>
+          <button class="hud-pill" data-mod="1" title="Station 1: Input Tokenization">1. Tokenize</button>
+          <button class="hud-pill" data-mod="2" title="Station 2: Token & Positional Embeddings">2. Embedding</button>
+          <button class="hud-pill" data-mod="3" title="Station 3: Layer 0 QKV Linear Projections">3. QKV L0</button>
+          <button class="hud-pill" data-mod="4" title="Station 3: Layer 0 Causal Attention & Softmax">4. Attn L0</button>
+          <button class="hud-pill" data-mod="5" title="Station 4: Layer 0 MLP Feed-Forward">5. MLP L0</button>
+          <button class="hud-pill" data-mod="6" title="Station 4 to 5: Residual Skip Highway">6. Residual</button>
+          <button class="hud-pill" data-mod="7" title="Station 5: Layer 1 Deep Transformer Bay">7. Layer 1</button>
+          <button class="hud-pill" data-mod="8" title="Station 6: Unembedding Head & Logits">8. Logits</button>
+          <button class="hud-pill" data-mod="9" title="Station 6: Softmax Sampling & Token Choice">9. Sample</button>
+          <button class="hud-pill" data-mod="10" title="Station 7: Context Eviction & Window Shift">10. Context</button>
+        </div>
+
+        <!-- Transport Controls & Audio -->
+        <div class="hud-controls-row">
+          <div class="hud-btn-group">
+            <button id="hud-prev-btn" class="hud-btn" title="Previous Module (or PageUp / Comma)">◀ Prev</button>
+            <button id="hud-play-btn" class="hud-btn hud-btn-accent" title="Play / Pause Timeline (or Space)">Pause</button>
+            <button id="hud-next-btn" class="hud-btn" title="Next Module (or PageDown / Period)">Next ▶</button>
+          </div>
+
+          <div class="hud-btn-group">
+            <button id="hud-audio-btn" class="hud-btn hud-btn-audio" title="Replay Indian English Narration (or 'A')">
+              <span class="audio-icon">🔊</span> Replay Voice
+            </button>
+            <button id="hud-info-btn" class="hud-btn" title="Toggle 3D Inspector Info Card (or 'I')">ℹ Info Card</button>
+          </div>
+
+          <div class="hud-status-badge">
+            <span class="badge-dot"></span>
+            <span id="hud-status-text">Overview · Click any module above or use ◀ Prev / Next ▶ to explore</span>
+          </div>
+        </div>
+
+        <!-- Collapsible Module Inspector Card -->
+        <div id="hud-info-panel" class="hud-info-panel">
+          <div class="info-panel-header">
+            <span id="info-badge" class="info-badge">STATION 1 · TOKENIZATION</span>
+            <span id="info-dims" class="info-dims">[1, 5] Tokens</span>
+          </div>
+          <h3 id="info-title">1. Input Tokenization</h3>
+          <p id="info-desc">Converts raw text characters into discrete vocabulary token IDs for transformer embedding lookup.</p>
+          <div class="info-grid">
+            <div class="info-item">
+              <span class="info-label">MATHEMATICAL FORMULA</span>
+              <code id="info-formula">t_i = VocabMap(c_i) ∈ {0, 1, ..., 64}</code>
+            </div>
+            <div class="info-item">
+              <span class="info-label">LIVE TENSOR TELEMETRY</span>
+              <div id="info-telemetry">• Prompt: "To be" · 5 tokens loaded (31% of 16-token window)</div>
+            </div>
           </div>
         </div>
       </div>
@@ -192,6 +251,6 @@
     <p>TransformerXR · Interactive 3D &amp; VR Transformer Architecture Simulator</p>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

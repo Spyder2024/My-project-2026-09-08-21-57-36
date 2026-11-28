@@ -17678,7 +17678,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 141893528}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 252379659}
+  m_Script: {fileID: 11500000, guid: cb80716f5e2ef4f41ba8f3c9c064b778, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TransformerXR.AutomatedDemoDriver
   _timeline: {fileID: 0}
@@ -17696,7 +17696,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 141893528}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 142765276}
+  m_Script: {fileID: 11500000, guid: 159e531785f8a5d4dabbbd0a351fb99e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TransformerXR.MobileModeGuard
   _cameraDirector: {fileID: 0}
@@ -17710,7 +17710,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 141893528}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 2100436779}
+  m_Script: {fileID: 11500000, guid: e135df86e96007d40a3e249a989e5b7b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TransformerXR.ExplorerUIController
   _timeline: {fileID: 0}
@@ -17729,7 +17729,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 141893528}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 1570461386}
+  m_Script: {fileID: 11500000, guid: 2bca385799a942848b817408f6c5adff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TransformerXR.DemoCameraDirector
   _targetCamera: {fileID: 0}
@@ -17745,7 +17745,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 141893528}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 181865512}
+  m_Script: {fileID: 11500000, guid: 5f9025fae27f76547ae617247d4d74a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TransformerXR.StationSpotlightController
   _timeline: {fileID: 0}
@@ -17765,7 +17765,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 141893528}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 287864098}
+  m_Script: {fileID: 11500000, guid: 9863833881c52dd458a840f9f96e3556, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TransformerXR.AudioNarrator
   _audioSource: {fileID: 0}
@@ -17871,7 +17871,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 141893528}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 2089741163}
+  m_Script: {fileID: 11500000, guid: b9820d2cf2a840346a0d5d8c2fad8afe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TransformerXR.QuestPerformanceController
   _foveatedRenderingLevel: 0.75
@@ -17885,7 +17885,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 141893528}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 2074402614}
+  m_Script: {fileID: 11500000, guid: 3b40d5d994e4cc44882c81e90297cb7c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TransformerXR.GoldenFixtureLoader
   _timeline: {fileID: 0}
@@ -17901,7 +17901,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 141893528}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 1226848806}
+  m_Script: {fileID: 11500000, guid: 08fdebfec9d00044fb95666b6b89ed11, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TransformerXR.TcpTraceClient
   _host: 192.168.1.4
@@ -17918,7 +17918,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 141893528}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 460572485}
+  m_Script: {fileID: 11500000, guid: a7105e4f8a40bf44cae7029eaf92c2f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TransformerXR.TraceTimeline
   _playbackSpeed: 10
@@ -20212,7 +20212,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 168380364}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 1396861382}
+  m_Script: {fileID: 11500000, guid: 02da0a9e9b6954543885cb45524b6e9e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TransformerXR.QkvMlpStation
   _timeline: {fileID: 0}
@@ -65382,7 +65382,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 576111803}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 491197970}
+  m_Script: {fileID: 11500000, guid: 9e0657f181e484546aa9dbeef9c7479b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TransformerXR.TokenizerEmbeddingStation
   _timeline: {fileID: 0}
@@ -71997,7 +71997,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 633592760}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 1851461850}
+  m_Script: {fileID: 11500000, guid: f79b781d95d514a4a84a1db65b9252fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TransformerXR.AttentionStation
   _timeline: {fileID: 0}
@@ -144700,7 +144700,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1303216815}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 1957181960}
+  m_Script: {fileID: 11500000, guid: 5a59c6acaed718f4cb382c0d76634224, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TransformerXR.ResidualLogitsStation
   _timeline: {fileID: 0}
@@ -147947,7 +147947,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1328594761}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 1130468037}
+  m_Script: {fileID: 11500000, guid: 48feeb2f44483454987fbfb6630f1dfa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TransformerXR.SamplingOutputStation
   _timeline: {fileID: 0}
@@ -163604,7 +163604,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1467021668}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 1396861382}
+  m_Script: {fileID: 11500000, guid: 02da0a9e9b6954543885cb45524b6e9e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TransformerXR.QkvMlpStation
   _timeline: {fileID: 0}
@@ -164436,7 +164436,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1471397406}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 491197970}
+  m_Script: {fileID: 11500000, guid: 9e0657f181e484546aa9dbeef9c7479b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TransformerXR.TokenizerEmbeddingStation
   _timeline: {fileID: 0}
@@ -199804,7 +199804,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1773345026}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 1396861382}
+  m_Script: {fileID: 11500000, guid: 02da0a9e9b6954543885cb45524b6e9e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TransformerXR.QkvMlpStation
   _timeline: {fileID: 0}
@@ -208511,7 +208511,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1849565976}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 1851461850}
+  m_Script: {fileID: 11500000, guid: f79b781d95d514a4a84a1db65b9252fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TransformerXR.AttentionStation
   _timeline: {fileID: 0}

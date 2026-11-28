@@ -422,3 +422,229 @@ code {
     display: none;
   }
 }
+
+/* ==========================================================================
+   Interactive WebGL Companion HUD Controls
+   ========================================================================== */
+.webgl-hud-container {
+  margin-top: 14px;
+  background: #141721;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+.hud-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.hud-pill {
+  background: #1c212f;
+  border: 1px solid #333d54;
+  color: #e2e8f0;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.hud-pill:hover {
+  background: #252c3e;
+  border-color: #4b5568;
+  color: #ffffff;
+}
+
+.hud-pill.active {
+  background: var(--amber);
+  border-color: #f59e0b;
+  color: #0f172a;
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.hud-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #232838;
+}
+
+.hud-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-btn {
+  background: #202636;
+  border: 1px solid #333d54;
+  color: #f8fafc;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.hud-btn:hover {
+  background: #2c344a;
+  border-color: #4b5563;
+  transform: translateY(-1px);
+}
+
+.hud-btn:active {
+  transform: translateY(0);
+}
+
+.hud-btn-accent {
+  background: #d97706;
+  border-color: #f59e0b;
+  color: #ffffff;
+}
+
+.hud-btn-accent:hover {
+  background: #f59e0b;
+  border-color: #fbbf24;
+}
+
+.hud-btn-audio {
+  background: #172a45;
+  border-color: #2563eb;
+  color: #93c5fd;
+}
+
+.hud-btn-audio:hover {
+  background: #1e3a66;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+.hud-status-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  font-weight: 500;
+  background: #181d29;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid #293042;
+}
+
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Collapsible Module Inspector Card
+   ========================================================================== */
+.hud-info-panel {
+  margin-top: 14px;
+  background: #11141d;
+  border: 1px solid #283042;
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: block;
+}
+
+.hud-info-panel.hidden {
+  display: none;
+}
+
+.info-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.info-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #38bdf8;
+}
+
+.info-dims {
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  color: #94a3b8;
+  background: #19202f;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.hud-info-panel h3 {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.hud-info-panel p {
+  font-size: 0.88rem;
+  color: #cbd5e1;
+  margin-bottom: 12px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.info-item {
+  background: #181c28;
+  border: 1px solid #262e40;
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+.info-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+  margin-bottom: 6px;
+}
+
+.info-item code {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: #fde047;
+  word-break: break-all;
+}
+
+.info-item div {
+  font-size: 0.85rem;
+  color: #f8fafc;
+  line-height: 1.4;
+}

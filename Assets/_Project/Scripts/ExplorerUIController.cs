@@ -248,6 +248,23 @@ public sealed class ExplorerUIController : MonoBehaviour
         Debug.Log($"[ExplorerUIController] Selected Module {CurrentModuleIndex}: {info.Title}");
     }
 
+    // WebGL & External SendMessage wrappers
+    public void SelectModuleFromString(string moduleStr)
+    {
+        if (int.TryParse(moduleStr, out int m))
+        {
+            SelectModule(m);
+        }
+        else if (string.Equals(moduleStr, "overview", StringComparison.OrdinalIgnoreCase))
+        {
+            SetOverview();
+        }
+    }
+
+    public void SetModule(string moduleStr) => SelectModuleFromString(moduleStr);
+    public void StepForward() { if (_timeline != null) _timeline.StepForward(); }
+    public void StepBackward() { if (_timeline != null) _timeline.StepBackward(); }
+
     public void NextModule()
     {
         if (CurrentModuleIndex < 10)
