@@ -16,8 +16,7 @@ public static class QuestBuildEditor
 
         string[] scenes = new[]
         {
-            "Assets/_Project/Scenes/02_TransformerTheater.unity",
-            "Assets/_Project/Scenes/01_DesktopDebug.unity"
+            "Assets/_Project/Scenes/02_TransformerTheater.unity"
         };
 
         // Unity disallows building directly inside Assets/. Build to Builds/ at project root.
