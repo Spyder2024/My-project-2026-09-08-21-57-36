@@ -759,14 +759,16 @@ public sealed class ExplorerUIController : MonoBehaviour
         InitStyles();
         UpdateLiveReadout();
 
-        // 1920x1080 Reference Scaling (Fit inside viewport so top/bottom never clip)
+        // 1920x1080 Reference Scaling inside Screen.safeArea (handles Android notches & gesture bars)
+        Rect safe = Screen.safeArea;
         float nativeW = 1920f;
         float nativeH = 1080f;
-        float scaleX = (float)Screen.width / nativeW;
-        float scaleY = (float)Screen.height / nativeH;
+        float scaleX = safe.width / nativeW;
+        float scaleY = safe.height / nativeH;
         float scale = Mathf.Min(scaleX, scaleY);
-        float offsetX = (Screen.width - nativeW * scale) * 0.5f;
-        float offsetY = (Screen.height - nativeH * scale) * 0.5f;
+        float safeTop = Screen.height - (safe.y + safe.height);
+        float offsetX = safe.x + (safe.width - nativeW * scale) * 0.5f;
+        float offsetY = safeTop + (safe.height - nativeH * scale) * 0.5f;
 
         Matrix4x4 prevMatrix = GUI.matrix;
         GUI.matrix = Matrix4x4.TRS(new Vector3(offsetX, offsetY, 0f), Quaternion.identity, new Vector3(scale, scale, 1f));
@@ -798,13 +800,13 @@ public sealed class ExplorerUIController : MonoBehaviour
         GUI.DrawTexture(new Rect(x + 16f, y, barWidth - 32f, 3f), _whiteTex);
         GUI.color = Color.white;
 
-        // Row 1: Selectable Module Pills (Overview + 1 to 10) - Height 38px, Font 16px Bold
+        // Row 1: Selectable Module Pills (Overview + 1 to 10) - Height 44px, Font 16px Bold
         float pillStartX = x + 16f;
-        float pillY = y + 12f;
+        float pillY = y + 10f;
         float overviewW = 110f;
         float gap = 8f;
         float modW = (barWidth - 32f - overviewW - gap - 9f * gap) / 10f;
-        float pillH = 38f;
+        float pillH = 44f;
 
         var pillStyle = new GUIStyle(_btnStyle)
         {
@@ -837,7 +839,7 @@ public sealed class ExplorerUIController : MonoBehaviour
         GUI.color = Color.white;
 
         // Row 2: Active Stage Title + Subtitle + Live Status Readout
-        float row2Y = y + 58f;
+        float row2Y = y + 62f;
         string badge = IsOverview ? "TRANSFORMER THEATER OVERVIEW" : TransformerModuleCatalog.GetModule(CurrentModuleIndex).Title.ToUpper();
         string subtitle = _narrator != null && !string.IsNullOrEmpty(_narrator.CurrentSubtitle)
             ? _narrator.CurrentSubtitle
