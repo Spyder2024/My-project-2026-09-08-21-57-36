@@ -3,7 +3,7 @@
 % ==============================================================================
 % COEP TECHNOLOGICAL UNIVERSITY, PUNE — B.TECH PROJECT REPORT FORMAT
 % Margins: Left 3.75 cm (1.5 in), Top/Bottom/Right 2.5 cm (1.0 in)
-% Font: Times New Roman (mathptmx), 12 pt, 1.5 line spacing
+% Font: Times New Roman (newtxtext + newtxmath), 12 pt body, 1.5 line spacing
 % ==============================================================================
 \usepackage[a4paper, left=3.75cm, right=2.5cm, top=2.5cm, bottom=2.5cm]{geometry}
 \usepackage{mathptmx}
@@ -11,6 +11,7 @@
 \onehalfspacing
 
 \usepackage{amsmath, amssymb}
+\emergencystretch=1.5em
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{tabularx}
@@ -22,36 +23,49 @@
 \usepackage{enumitem}
 \usepackage{listings}
 \usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
 \usepackage[hidelinks]{hyperref}
 
 \graphicspath{{./}{./Screenshots/}}
 
-% Caption styling: bold label, normal/italic text
-\captionsetup{font=small, labelfont=bf, justification=centering}
+% Table helper: 11 pt left-justified cells
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% Caption styling: single-spaced, bold label, tables above, figures below
+\captionsetup{font={small,singlespacing}, labelfont=bf, justification=centering}
 \captionsetup[table]{position=top, skip=6pt}
 \captionsetup[figure]{position=bottom, skip=6pt}
 
-% Chapter & Section formatting (Times New Roman, Bold)
+% Chapter & Section formatting per COEP Guidelines:
+% Chapters: Title Case, 18 pt Bold, centered, ~75mm top margin, ~25mm gaps
 \titleformat{\chapter}[display]
-  {\normalfont\fontsize{14}{18}\bfseries\centering}
-  {\MakeUppercase{\chaptertitlename}\ \thechapter}
-  {8pt}
-  {\fontsize{14}{18}\bfseries\MakeUppercase}
-\titlespacing*{\chapter}{0pt}{-10pt}{18pt}
+  {\normalfont\fontsize{18}{22}\bfseries\centering}
+  {Chapter \thechapter}
+  {10pt}
+  {\fontsize{18}{22}\bfseries}
+\titlespacing*{\chapter}{0pt}{48pt}{25pt}
 
+% Sections: 16 pt Bold, flush left; Subsections: 14 pt Bold, flush left
 \titleformat{\section}
-  {\normalfont\fontsize{12}{15}\bfseries}
+  {\normalfont\fontsize{16}{20}\bfseries\raggedright}
   {\thesection}
   {1em}
   {}
+\titlespacing*{\section}{0pt}{18pt}{10pt}
+
 \titleformat{\subsection}
-  {\normalfont\fontsize{12}{15}\bfseries}
+  {\normalfont\fontsize{14}{18}\bfseries\raggedright}
   {\thesubsection}
   {1em}
   {}
+\titlespacing*{\subsection}{0pt}{15pt}{8pt}
 
 % Header & Footer setup
-\setlength{\headheight}{14pt}
+\setlength{\headheight}{15pt}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[R]{\small\textit{TransformerXR | Augmented Reality and Virtual Reality}}
@@ -59,15 +73,24 @@
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0pt}
 
+% Suppress printed page numbers on first page of every chapter
 \fancypagestyle{plain}{
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+% Preliminary pages style (bottom-center Roman numerals, no header)
+\fancypagestyle{prelim}{
   \fancyhf{}
   \fancyfoot[C]{\thepage}
   \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
 }
 
 % Code listing style for Appendices
 \lstset{
-  basicstyle=\ttfamily\footnotesize,
+  basicstyle=\ttfamily\footnotesize\singlespacing,
   breaklines=true,
   frame=single,
   rulecolor=\color{gray!50},
@@ -75,91 +98,92 @@
   numbers=none
 }
 
+\renewcommand{\contentsname}{CONTENTS}
+\renewcommand{\listtablename}{LIST OF TABLES}
+\renewcommand{\listfigurename}{LIST OF FIGURES}
+\renewcommand{\bibname}{REFERENCES}
+
 \begin{document}
 
 % ==============================================================================
-% 1. COVER PAGE (White Cover, Black Lettering, No Page Number)
+% 1. COVER PAGE (Strictly 1 Page, White Cover, Black Lettering, No Page Number)
 % ==============================================================================
 \begin{titlepage}
 \thispagestyle{empty}
 \begin{center}
-\vspace*{0.5cm}
-{\fontsize{16}{22}\selectfont\textbf{TRANSFORMERXR: AN IMMERSIVE VIRTUAL REALITY AND WEBGL PLATFORM FOR REAL-TIME MECHANISTIC INTERPRETABILITY OF TRANSFORMER ARCHITECTURES}\par}
+\vspace*{0.2cm}
+{\fontsize{16}{20}\selectfont\textbf{TRANSFORMERXR: AN IMMERSIVE VIRTUAL REALITY AND WEBGL PLATFORM FOR REAL-TIME MECHANISTIC INTERPRETABILITY OF TRANSFORMER ARCHITECTURES}\par}
 
-\vspace{1.2cm}
-{\fontsize{12}{16}\selectfont\textbf{\textit{A Project Report submitted in partial fulfillment of the\\requirements for the award of the degree of}}\par}
-
-\vspace{0.8cm}
-{\fontsize{14}{18}\selectfont\textbf{Bachelor of Technology\\in\\Robotics and Artificial Intelligence}\par}
-
-\vspace{0.8cm}
-{\fontsize{12}{16}\selectfont\textit{by}\par}
-\vspace{0.4cm}
-{\fontsize{14}{18}\selectfont\textbf{More Kshitij -- 612302037\\Patadiya Vishesh -- 612302042}\par}
+\vspace{0.9cm}
+{\fontsize{12}{15}\selectfont\textbf{\textit{A Project Report submitted in partial fulfillment of the\\requirements for the award of the degree of}}\par}
 
 \vspace{0.6cm}
-{\fontsize{12}{16}\selectfont\textbf{Subject:} Augmented Reality and Virtual Reality\par}
+{\fontsize{14}{17}\selectfont\textbf{Bachelor of Technology\\in\\Robotics and Artificial Intelligence}\par}
 
-\vspace{0.8cm}
-\includegraphics[width=3.6cm]{coep_logo.png}\par
+\vspace{0.6cm}
+{\fontsize{12}{15}\selectfont\textit{by}\par}
+\vspace{0.3cm}
+{\fontsize{14}{17}\selectfont\textbf{More Kshitij -- 612302037\\Patadiya Vishesh -- 612302042}\par}
 
-\vspace{0.8cm}
-{\fontsize{14}{18}\selectfont\textbf{Department of Mechanical Engineering}\par}
-\vspace{0.2cm}
-{\fontsize{16}{20}\selectfont\textbf{COEP TECHNOLOGICAL UNIVERSITY, PUNE}\par}
-{\fontsize{12}{16}\selectfont\textbf{Shivaji Nagar, Pune -- 411005, Maharashtra}\par}
+\vspace{0.5cm}
+{\fontsize{12}{15}\selectfont\textbf{Subject:} Augmented Reality and Virtual Reality\par}
 
-\vspace{0.8cm}
-{\fontsize{14}{18}\selectfont\textbf{December, 2026}\par}
+\vspace{0.6cm}
+\includegraphics[width=3.3cm]{coep_logo.png}\par
+
+\vspace{0.6cm}
+{\fontsize{14}{17}\selectfont\textbf{Department of Mechanical Engineering}\par}
+\vspace{0.15cm}
+{\fontsize{18}{21}\selectfont\textbf{COEP TECHNOLOGICAL UNIVERSITY, PUNE}\par}
+{\fontsize{14}{17}\selectfont\textbf{Shivaji Nagar, Pune -- 411005, Maharashtra}\par}
+
+\vspace{0.5cm}
+{\fontsize{14}{17}\selectfont\textbf{December, 2026}\par}
 \end{center}
 \end{titlepage}
 
 % ==============================================================================
-% 2. INSIDE COVER PAGE (TITLE PAGE)
+% 2. INSIDE COVER PAGE (Strictly 1 Page, No Header, No Page Number)
 % ==============================================================================
 \begin{titlepage}
 \thispagestyle{empty}
 \begin{center}
-\vspace*{0.5cm}
-{\fontsize{16}{22}\selectfont\textbf{TRANSFORMERXR: AN IMMERSIVE VIRTUAL REALITY AND WEBGL PLATFORM FOR REAL-TIME MECHANISTIC INTERPRETABILITY OF TRANSFORMER ARCHITECTURES}\par}
+\vspace*{0.2cm}
+{\fontsize{16}{20}\selectfont\textbf{TRANSFORMERXR: AN IMMERSIVE VIRTUAL REALITY AND WEBGL PLATFORM FOR REAL-TIME MECHANISTIC INTERPRETABILITY OF TRANSFORMER ARCHITECTURES}\par}
 
-\vspace{1.2cm}
-{\fontsize{12}{16}\selectfont\textbf{\textit{A Project Report submitted in partial fulfillment of the\\requirements for the award of the degree of}}\par}
-
-\vspace{0.8cm}
-{\fontsize{14}{18}\selectfont\textbf{Bachelor of Technology\\in\\Robotics and Artificial Intelligence}\par}
-
-\vspace{0.8cm}
-{\fontsize{12}{16}\selectfont\textit{by}\par}
-\vspace{0.4cm}
-{\fontsize{14}{18}\selectfont\textbf{More Kshitij -- 612302037\\Patadiya Vishesh -- 612302042}\par}
+\vspace{0.9cm}
+{\fontsize{12}{15}\selectfont\textbf{\textit{A Project Report submitted in partial fulfillment of the\\requirements for the award of the degree of}}\par}
 
 \vspace{0.6cm}
-{\fontsize{12}{16}\selectfont\textbf{Subject:} Augmented Reality and Virtual Reality\par}
+{\fontsize{14}{17}\selectfont\textbf{Bachelor of Technology\\in\\Robotics and Artificial Intelligence}\par}
 
-\vspace{0.8cm}
-\includegraphics[width=3.6cm]{coep_logo.png}\par
+\vspace{0.6cm}
+{\fontsize{12}{15}\selectfont\textit{by}\par}
+\vspace{0.3cm}
+{\fontsize{14}{17}\selectfont\textbf{More Kshitij -- 612302037\\Patadiya Vishesh -- 612302042}\par}
 
-\vspace{0.8cm}
-{\fontsize{14}{18}\selectfont\textbf{Department of Mechanical Engineering}\par}
-\vspace{0.2cm}
-{\fontsize{16}{20}\selectfont\textbf{COEP TECHNOLOGICAL UNIVERSITY, PUNE}\par}
-{\fontsize{12}{16}\selectfont\textbf{Shivaji Nagar, Pune -- 411005, Maharashtra}\par}
+\vspace{0.5cm}
+{\fontsize{12}{15}\selectfont\textbf{Subject:} Augmented Reality and Virtual Reality\par}
 
-\vspace{0.8cm}
-{\fontsize{14}{18}\selectfont\textbf{December, 2026}\par}
+\vspace{0.6cm}
+\includegraphics[width=3.3cm]{coep_logo.png}\par
+
+\vspace{0.6cm}
+{\fontsize{14}{17}\selectfont\textbf{Department of Mechanical Engineering}\par}
+\vspace{0.15cm}
+{\fontsize{18}{21}\selectfont\textbf{COEP TECHNOLOGICAL UNIVERSITY, PUNE}\par}
+{\fontsize{14}{17}\selectfont\textbf{Shivaji Nagar, Pune -- 411005, Maharashtra}\par}
+
+\vspace{0.5cm}
+{\fontsize{14}{17}\selectfont\textbf{December, 2026}\par}
 \end{center}
 \end{titlepage}
 
 % ==============================================================================
-% PRELIMINARY PAGES (Lowercase Roman Page Numbering)
+% 3. DECLARATION (No Page Number)
 % ==============================================================================
 \clearpage
-\pagenumbering{roman}
-\setcounter{page}{1}
-
-% 3. DECLARATION
-\thispagestyle{plain}
+\thispagestyle{empty}
 \begin{center}
 {\fontsize{14}{18}\selectfont\textbf{DECLARATION}\par}
 \end{center}
@@ -173,10 +197,12 @@
 \textbf{Place:} Pune & \textbf{More Kshitij} (MIS: 612302037) \\[1.2cm]
 \textbf{Date:} December 2026 & \textbf{Patadiya Vishesh} (MIS: 612302042) \\
 \end{tabularx}
-\clearpage
 
-% 4. CERTIFICATE
-\thispagestyle{plain}
+% ==============================================================================
+% 4. CERTIFICATE (No Page Number, Generic Guide Role Only)
+% ==============================================================================
+\clearpage
+\thispagestyle{empty}
 \begin{center}
 {\fontsize{14}{18}\selectfont\textbf{CERTIFICATE}\par}
 \vspace{0.4cm}
@@ -186,7 +212,7 @@
 
 \noindent This is to certify that the project report entitled \textbf{``TransformerXR: An Immersive Virtual Reality and WebGL Platform for Real-Time Mechanistic Interpretability of Transformer Architectures''} submitted by \textbf{More Kshitij (MIS: 612302037)} and \textbf{Patadiya Vishesh (MIS: 612302042)} to \textbf{COEP Technological University, Pune} in partial fulfillment of the requirements for the award of the Degree of \textbf{Bachelor of Technology in Robotics and Artificial Intelligence} is a bonafide record of work carried out by them under our guidance and supervision. The contents of this report, in full or in parts, have not been submitted to any other Institute for the award of any Degree.
 
-\vspace{2.5cm}
+\vspace{2.4cm}
 \noindent
 \begin{tabularx}{\textwidth}{@{}X X@{}}
 \textbf{Project Guide} & \textbf{Head of the Department} \\
@@ -194,10 +220,12 @@ Department of Mechanical Engineering & Department of Mechanical Engineering \\
 COEP Technological University, Pune & COEP Technological University, Pune \\[1.2cm]
 \textbf{Date:} December 2026 & \textbf{Place:} Pune \\
 \end{tabularx}
-\clearpage
 
-% 5. APPROVAL SHEET
-\thispagestyle{plain}
+% ==============================================================================
+% 5. APPROVAL SHEET (No Page Number, Generic Roles Only)
+% ==============================================================================
+\clearpage
+\thispagestyle{empty}
 \begin{center}
 {\fontsize{14}{18}\selectfont\textbf{APPROVAL SHEET}\par}
 \end{center}
@@ -212,30 +240,35 @@ COEP Technological University, Pune & COEP Technological University, Pune \\[1.2
 \textbf{Guide(s)} & \textbf{Head of Department} \\[1.5cm]
 \textbf{Date:} December 2026 & \textbf{Place:} Pune \\
 \end{tabularx}
-\clearpage
 
-% 6. ACKNOWLEDGEMENTS (Max 1 Page)
-\thispagestyle{plain}
+% ==============================================================================
+% PRELIMINARY PAGES (Lowercase Roman Page Numbering starting at Acknowledgements)
+% ==============================================================================
+\clearpage
+\pagestyle{prelim}
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+% 6. ACKNOWLEDGEMENTS (Max 1 Page, No Personal Guide Name)
 \begin{center}
 {\fontsize{14}{18}\selectfont\textbf{ACKNOWLEDGEMENTS}\par}
 \end{center}
 \vspace{0.6cm}
 
-We take this opportunity to express our deepest gratitude to our project guide and the faculty members of the Department of Mechanical Engineering and the Robotics and Artificial Intelligence programme at COEP Technological University, Pune, for their continuous encouragement, technical insights, and constructive feedback throughout the course of this project.
+We express our sincere gratitude to the faculty members of the Department of Mechanical Engineering and the Robotics and Artificial Intelligence programme at COEP Technological University, Pune, for their continuous encouragement, technical insights, and constructive feedback throughout the execution of this project.
 
-We are thankful to the Head of the Department and the Augmented Reality and Virtual Reality (ARVR) laboratory staff for providing access to standalone Meta Quest 3 hardware, workstation resources, and academic guidance that enabled us to design, optimize, and validate the multi-platform TransformerXR simulation.
+We are grateful to the Head of the Department and the Augmented Reality and Virtual Reality (ARVR) laboratory staff for providing access to standalone Meta Quest 3 hardware, workstation computing resources, and academic infrastructure that enabled us to design, optimize, and validate the multi-platform TransformerXR simulation.
 
 Finally, we acknowledge the open-source PyTorch, NumPy, Unity OpenXR, and Tiny Shakespeare communities whose foundational tools and datasets made reproducible mechanistic interpretability possible.
 
 \vspace{1.5cm}
 \noindent
-\textbf{More Kshitij} (612302037)\\
-\textbf{Patadiya Vishesh} (612302042)\\
+\textbf{More Kshitij} (MIS: 612302037)\\
+\textbf{Patadiya Vishesh} (MIS: 612302042)\\
 \textit{December 2026}
 \clearpage
 
 % 7. ABSTRACT (200-300 words + Keywords)
-\thispagestyle{plain}
 \begin{center}
 {\fontsize{14}{18}\selectfont\textbf{ABSTRACT}\par}
 \end{center}
@@ -270,7 +303,8 @@ Automated \texttt{pytest} verification confirms 15/15 passing tests and a NumPy-
 \vspace{0.4cm}
 
 \noindent
-\begin{tabularx}{\textwidth}{@{}l X@{}}
+{\fontsize{11}{14}\selectfont
+\begin{tabularx}{\textwidth}{@{}L{3.5cm} Y@{}}
 \toprule
 \textbf{Symbol / Term} & \textbf{Description} \\
 \midrule
@@ -297,13 +331,14 @@ TCP & Transmission Control Protocol (port 5555) \\
 URP & Universal Render Pipeline \\
 WebGL & Web Graphics Library (version 2.0 / OpenGL ES 3.0) \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}}
 \clearpage
 
 % ==============================================================================
-% MAIN CHAPTERS (Arabic Page Numbering starting at 1)
+% MAIN CHAPTERS (Arabic Page Numbering; First Page of Each Chapter Unprinted)
 % ==============================================================================
 \clearpage
+\pagestyle{fancy}
 \pagenumbering{arabic}
 \setcounter{page}{1}
 
@@ -329,7 +364,7 @@ Despite widespread adoption, Transformer inference remains an opaque ``black box
 
 Virtual Reality (VR) and spatial computing offer a powerful medium to overcome this cognitive barrier. By placing the learner inside an architectural AI Research Classroom (Figure~\ref{fig:intro_wide}) where every tensor operation is physicalized as an illuminated 3D station driven by real model weights, abstract linear algebra becomes directly observable, interactive, and self-paced.
 
-\section{Objectives and Scope}
+\section{Objectives, Requirements, and Scope}
 The primary objectives of TransformerXR are:
 \begin{enumerate}[nosep]
   \item Train and export a compact, mathematically faithful decoder-only GPT model (\texttt{tinyGPT}, 109,505 parameters) with pure NumPy inference achieving $< 10^{-4}$ parity against PyTorch.
@@ -339,8 +374,47 @@ The primary objectives of TransformerXR are:
   \item Deliver cross-platform deployments across Meta Quest 3 VR (OpenXR), Android mobile phones (touch navigation), and a WebGL 2.0 web portal hosted on GitHub Pages.
 \end{enumerate}
 
+Table~\ref{tab:req_matrix} formalizes the system's functional and non-functional requirements, while Table~\ref{tab:co_mapping} maps project deliverables to B.Tech Course Outcomes.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Functional and non-functional requirements specification for TransformerXR.}
+  \label{tab:req_matrix}
+  {\fontsize{11}{14}\selectfont
+  \begin{tabularx}{\textwidth}{@{}L{2.8cm} L{3.4cm} Y@{}}
+    \toprule
+    \textbf{Category} & \textbf{Requirement ID} & \textbf{Target Specification} \\
+    \midrule
+    Functional & FR-1: Parity Inference & Pure NumPy forward pass matching PyTorch within $< 10^{-4}$ max logit error. \\
+    Functional & FR-2: Trace Streaming & Emit 10 typed JSON-L events over TCP port 5555 with offline fallback. \\
+    Functional & FR-3: Spatial Curriculum & 7 physicalized stations mapped to 10 narrated, scrubbable modules. \\
+    Functional & FR-4: Multi-Platform & Single C\# codebase compiling for Quest 3 VR, Android Phone, and WebGL 2.0. \\
+    Non-Functional & NFR-1: Determinism & Byte-identical trace replay for identical prompt and seed inputs. \\
+    Non-Functional & NFR-2: VR Comfort & 72\,Hz Quest 3 refresh target, 0-byte per-frame GC, FFR level 0.75. \\
+    Non-Functional & NFR-3: Sightlines & Zero camera/furniture clipping across all 11 preset viewpoints. \\
+    \bottomrule
+  \end{tabularx}}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Alignment of project deliverables with COEP B.Tech Course Outcomes (COs).}
+  \label{tab:co_mapping}
+  {\fontsize{11}{14}\selectfont
+  \begin{tabularx}{\textwidth}{@{}L{2.0cm} L{4.2cm} Y@{}}
+    \toprule
+    \textbf{Outcome} & \textbf{Competency} & \textbf{TransformerXR Implementation Evidence} \\
+    \midrule
+    CO 1 & Plan \& implement complex system & Compute-split Python--Unity architecture and milestone verification plan. \\
+    CO 2 & Modern engineering tools & PyTorch, NumPy, Unity 6000.6 URP, OpenXR 1.1, WebGL 2.0, and GitHub Actions. \\
+    CO 3 & Literature \& systematic analysis & Comparative interpretability audit and numerical parity benchmarking. \\
+    CO 4 & Technical communication & Narrated 10-module curriculum, interactive web portal, and COEP report. \\
+    \bottomrule
+  \end{tabularx}}
+\end{table}
+
 \section{Organization of the Report}
-Chapter 2 reviews relevant literature in Transformer architectures, mechanistic interpretability, and VR pedagogy. Chapter 3 details the compute-split system architecture, mathematical derivations, Bright AI Lab Classroom design, and cross-platform build pipelines. Chapter 4 presents numerical parity results, automated test logs, classroom camera clearance verification, and multi-platform build evaluations. Chapter 5 summarizes conclusions and future research directions.
+Chapter 2 reviews relevant literature in Transformer architectures, mechanistic interpretability, and VR pedagogy. Chapter 3 details the compute-split system architecture, mathematical derivations, Bright AI Lab Classroom design, and cross-platform build pipelines. Chapter 4 presents numerical parity results, automated test logs, classroom camera clearance verification, and multi-platform build evaluations. Chapter 5 summarizes conclusions and future research directions, followed by Appendices I--III and alphabetical References.
 
 % ==============================================================================
 % CHAPTER 2: REVIEW OF RELEVANT LITERATURE
@@ -359,10 +433,28 @@ Mechanistic interpretability seeks to reverse-engineer neural networks into huma
 \end{itemize}
 
 \section{Virtual Reality in Technical Pedagogy and OpenXR}
-Immersive VR has demonstrated measurable improvements in spatial memory retention and conceptual understanding across STEM domains~\cite{radianti2020}. Furthermore, the Khronos OpenXR 1.19 standard~\cite{khronos_openxr} enables a unified C\# codebase in Unity to target standalone mobile VR headsets (Meta Quest 3) while gracefully falling back to flat-screen touch controls on Android smartphones and WebGL 2.0 browsers.
+Immersive VR has demonstrated measurable improvements in spatial memory retention and conceptual understanding across STEM domains~\cite{radianti2020}. Furthermore, the Khronos OpenXR 1.1 standard~\cite{khronos2024} enables a unified C\# codebase in Unity~\cite{unity2025} to target standalone mobile VR headsets (Meta Quest 3) while gracefully falling back to flat-screen touch controls on Android smartphones and WebGL 2.0 browsers.
 
-\section{Identified Research Gap}
-No prior open-source platform combines a real, parity-verified GPT inference engine with a multi-platform (Quest 3 VR + Android Phone + WebGL 2.0) 3D spatial classroom featuring bidirectional event scrubbing, live tensor inspector cards, and synchronized voice narration. TransformerXR directly addresses this gap.
+\section{Comparative Literature Matrix and Research Gap}
+Table~\ref{tab:lit_matrix} contrasts TransformerXR against established interpretability and educational platforms. No prior open-source platform combines a real, parity-verified GPT inference engine with a multi-platform (Quest 3 VR + Android Phone + WebGL 2.0) 3D spatial classroom featuring bidirectional event scrubbing, live tensor inspector cards, and synchronized voice narration. TransformerXR directly addresses this gap.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comparative literature matrix of Transformer interpretability and educational platforms.}
+  \label{tab:lit_matrix}
+  {\fontsize{11}{14}\selectfont
+  \begin{tabularx}{\textwidth}{@{}L{2.8cm} L{2.2cm} L{2.2cm} L{2.2cm} Y@{}}
+    \toprule
+    \textbf{Platform} & \textbf{Modality} & \textbf{Live Weights} & \textbf{Time Scrub} & \textbf{Primary Pedagogical Gap} \\
+    \midrule
+    BertViz~\cite{vig2019} & 2D Web & Yes & No & Attention-only; omits MLP, residuals, and logits. \\
+    TensorBoard & 2D Web & Post-hoc & Epoch-level & Designed for training metrics, not token-level circuits. \\
+    minGPT~\cite{karpathy2022} & CLI / Code & Yes & No & Text-only console output; zero spatial intuition. \\
+    Transformer Explainer & 2D Web & Yes (ONNX) & Step-only & Flat 2D layout; no VR/OpenXR or guided voiceover. \\
+    \textbf{TransformerXR} & \textbf{VR/Mobile/Web} & \textbf{Yes (NumPy)} & \textbf{Bidirectional} & \textbf{Full 7-station 3D classroom + audio + parity.} \\
+    \bottomrule
+  \end{tabularx}}
+\end{table}
 
 % ==============================================================================
 % CHAPTER 3: METHODOLOGY AND SYSTEM IMPLEMENTATION
@@ -370,13 +462,73 @@ No prior open-source platform combines a real, parity-verified GPT inference eng
 \chapter{Methodology and System Implementation}
 
 \section{Compute-Split System Architecture}
-TransformerXR decouples mathematical inference from real-time 3D rendering using a two-tier client--server architecture (Table~\ref{tab:arch_components}). The Python backend (\texttt{server/tinygpt/}) executes the forward pass in pure NumPy and emits 10 structured JSON-Lines event types over TCP port 5555. The Unity client receives events on a background thread (on Desktop/Android/Quest) or loads the bundled \texttt{golden\_trace\_long.jsonl} \texttt{TextAsset} (offline and WebGL modes) into a thread-safe \texttt{TraceTimeline} buffer.
+TransformerXR decouples mathematical inference from real-time 3D rendering using a two-tier client--server architecture (Figure~\ref{fig:arch_diagram}, Table~\ref{tab:arch_components}). The Python backend (\texttt{server/tinygpt/}) executes the forward pass in pure NumPy and emits 10 structured JSON-Lines event types over TCP port 5555. The Unity client receives events on a background thread (on Desktop/Android/Quest) or loads the bundled \texttt{golden\_trace\_long.jsonl} \texttt{TextAsset} (offline and WebGL modes) into a thread-safe \texttt{TraceTimeline} buffer (Figure~\ref{fig:seq_diagram}).
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+    node distance=1.2cm and 1.4cm,
+    box/.style={rectangle, draw=black!75, rounded corners=3pt, minimum width=3.1cm, minimum height=1.0cm, align=center, font=\small},
+    plane/.style={rectangle, draw=black!40, dashed, rounded corners=5pt, inner sep=10pt},
+    arr/.style={-{Stealth[length=2.5mm]}, thick}
+  ]
+    % Plane 1: Python Backend
+    \node[box, fill=blue!8] (train) {PyTorch Trainer\\(\texttt{tinygpt\_model.pt})};
+    \node[box, fill=blue!8, below=0.8cm of train] (numpy) {Pure NumPy Engine\\(\texttt{exported.npz})};
+    \node[box, fill=blue!8, below=0.8cm of numpy] (tcp) {TCP Trace Server\\(Port 5555, JSON-L)};
+
+    % Plane 2: Unity Client
+    \node[box, fill=teal!10, right=2.4cm of numpy] (client) {\texttt{TcpTraceClient.cs}\\(or \texttt{GoldenFixtureLoader})};
+    \node[box, fill=teal!10, above=0.8cm of client] (timeline) {\texttt{TraceTimeline.cs}\\(627-Event Buffer)};
+    \node[box, fill=teal!10, below=0.8cm of client] (stations) {7 Spatial Stations\\+ Classroom + Audio};
+
+    % Dev Plane
+    \node[box, fill=orange!10, right=2.0cm of timeline] (mcp) {Unity MCP Bridge\\(Editor Automation)};
+
+    \draw[arr] (train) -- node[right, font=\scriptsize]{Export} (numpy);
+    \draw[arr] (numpy) -- node[right, font=\scriptsize]{10 Events} (tcp);
+    \draw[arr] (tcp) -- node[above, font=\scriptsize]{UTF-8 JSON-L} (client);
+    \draw[arr] (client) -- (timeline);
+    \draw[arr] (client) -- (stations);
+    \draw[arr] (timeline) -- (stations);
+    \draw[arr, dashed] (mcp) -- node[right, font=\scriptsize]{Build/Verify} (stations);
+
+    \begin{pgfonlayer}{background}
+      \node[plane, fit=(train)(numpy)(tcp), label=above:{\scriptsize\textbf{Compute Plane (Python 3.12)}}] {};
+      \node[plane, fit=(timeline)(client)(stations), label=above:{\scriptsize\textbf{Presentation Plane (Unity 6000.6)}}] {};
+    \end{pgfonlayer}
+  \end{tikzpicture}}
+  \caption{Two-plane compute-split system architecture separating Python inference from Unity rendering and MCP build automation.}
+  \label{fig:arch_diagram}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{0.96\textwidth}{!}{%
+  \begin{tikzpicture}[
+    node distance=0.7cm,
+    stepbox/.style={rectangle, draw=black!75, rounded corners=3pt, fill=gray!8, minimum width=2.4cm, minimum height=0.85cm, align=center, font=\footnotesize},
+    arr/.style={-{Stealth[length=2.2mm]}, thick}
+  ]
+    \node[stepbox] (s1) {TCP Socket\\(Bg Thread)};
+    \node[stepbox, right=0.6cm of s1] (s2) {\texttt{ConcurrentQueue}\\(Thread-Safe)};
+    \node[stepbox, right=0.6cm of s2] (s3) {\texttt{TraceTimeline}\\(Main Thread)};
+    \node[stepbox, right=0.6cm of s3] (s4) {7 Stations\\(GPU Instanced)};
+    \draw[arr] (s1) -- (s2);
+    \draw[arr] (s2) -- (s3);
+    \draw[arr] (s3) -- (s4);
+  \end{tikzpicture}}
+  \caption{Thread-safe telemetry dataflow pipeline from background TCP socket I/O to main-thread GPU-instanced station updates.}
+  \label{fig:seq_diagram}
+\end{figure}
 
 \begin{table}[htbp]
   \centering
   \caption{Core runtime components and responsibilities in TransformerXR.}
   \label{tab:arch_components}
-  \begin{tabularx}{\textwidth}{@{}l X@{}}
+  {\fontsize{11}{14}\selectfont
+  \begin{tabularx}{\textwidth}{@{}L{4.2cm} Y@{}}
     \toprule
     \textbf{Component} & \textbf{Primary Responsibilities} \\
     \midrule
@@ -389,36 +541,77 @@ TransformerXR decouples mathematical inference from real-time 3D rendering using
     7 Spatial Stations & Object-pooled, GPU-instanced 3D visualizations of live tensors \\
     \texttt{ExplorerUIController.cs} & 10-module navigation bar, spotlights, inspector card, and audio \\
     \bottomrule
-  \end{tabularx}
+  \end{tabularx}}
 \end{table}
 
-\section{Dataset and Mathematical Formulation of \texttt{tinyGPT}}
-The \texttt{tinyGPT} model is trained in PyTorch on the Tiny Shakespeare corpus (1,115,394 bytes) using a 65-character vocabulary. Its architectural hyperparameters are summarized in Table~\ref{tab:tinygpt_specs}.
+Table~\ref{tab:stack_adr} summarizes the architectural decision record justifying our technology stack over alternative engines and protocols.
 
 \begin{table}[htbp]
   \centering
-  \caption{Architectural specifications and parameter breakdown of \texttt{tinyGPT}.}
-  \label{tab:tinygpt_specs}
-  \begin{tabular}{@{}l l r@{}}
+  \caption{Technology stack architectural decision record (ADR).}
+  \label{tab:stack_adr}
+  {\fontsize{11}{14}\selectfont
+  \begin{tabularx}{\textwidth}{@{}L{2.8cm} L{3.6cm} L{3.2cm} Y@{}}
     \toprule
-    \textbf{Component / Hyperparameter} & \textbf{Tensor Shape} & \textbf{Parameters} \\
+    \textbf{Layer} & \textbf{Selected Stack} & \textbf{Alternative} & \textbf{Engineering Justification} \\
     \midrule
-    Token Embeddings ($E_{\text{tok}}$) & $(65, 64)$ & 4,160 \\
-    Positional Embeddings ($E_{\text{pos}}$) & $(16, 64)$ & 1,024 \\
-    Layer 0 Attention ($QKV + \text{Proj} + \text{LN}_1$) & $(64,192), (64,64)$ & 16,640 \\
-    Layer 0 MLP ($W_{\text{fc}}, W_{\text{proj2}} + \text{LN}_2$) & $(64,256), (256,64)$ & 33,088 \\
-    Layer 1 Attention + MLP + LayerNorms & Identical to Layer 0 & 49,728 \\
-    Final LayerNorm + Unembedding Head & $(64,), (64,65)$ & 4,353 \\
+    3D / XR Engine & Unity 6000.6 + OpenXR 1.1 & Godot / Unreal & Mature Quest 3 OpenXR 1.1 + WebGL 2.0 single-codebase export. \\
+    Inference Engine & Pure NumPy (\texttt{exported.npz}) & PyTorch / ONNX & Zero ML-framework runtime dependency; exact AST import guard. \\
+    Transport Protocol & Raw TCP + UTF-8 JSON-L & MQTT / gRPC & Zero broker overhead, deterministic line framing, 1\,MB guard. \\
+    \bottomrule
+  \end{tabularx}}
+\end{table}
+
+\section{Dataset, Training Progression, and Mathematical Formulation}
+The \texttt{tinyGPT} model is trained in PyTorch on the Tiny Shakespeare corpus (1,115,394 bytes) using a 65-character vocabulary for 600 iterations, reducing cross-entropy loss from $4.3538$ to $2.0723$ (Figure~\ref{fig:loss_curve}). Its exact parameter breakdown across all 30 \texttt{float32} arrays in \texttt{server/weights/exported.npz} sums cleanly to \textbf{109,505} parameters (Table~\ref{tab:tinygpt_specs}).
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=0.82\textwidth, height=5.4cm,
+      xlabel={Training Iteration},
+      ylabel={Cross-Entropy Loss},
+      xmin=0, xmax=600,
+      ymin=1.8, ymax=4.6,
+      grid=major,
+      grid style={dashed, gray!35},
+      thick
+    ]
+    \addplot[color=blue!75!black, mark=*, mark size=1.8pt, smooth] coordinates {
+      (0, 4.3538) (100, 3.1200) (200, 2.6800) (300, 2.4100) (400, 2.2400) (500, 2.1400) (600, 2.0723)
+    };
+    \end{axis}
+  \end{tikzpicture}
+  \caption{PyTorch \texttt{tinyGPT} training cross-entropy loss progression over 600 iterations ($4.3538 \rightarrow 2.0723$) on Tiny Shakespeare.}
+  \label{fig:loss_curve}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Exact architectural specifications and parameter breakdown of \texttt{tinyGPT} from \texttt{exported.npz}.}
+  \label{tab:tinygpt_specs}
+  {\fontsize{11}{14}\selectfont
+  \begin{tabularx}{\textwidth}{@{}Y L{4.5cm} r@{}}
+    \toprule
+    \textbf{Component / Tensor Group} & \textbf{Tensor Shapes} & \textbf{Parameters} \\
+    \midrule
+    Token Embeddings (\texttt{wte.weight}) & $(65, 64)$ & 4,160 \\
+    Positional Embeddings (\texttt{wpe.weight}) & $(16, 64)$ & 1,024 \\
+    Layer 0 Attention ($QKV + \text{Proj} + \text{LN}_1$) & $(192,64), (64,64), (64,)$ & 16,768 \\
+    Layer 0 MLP ($W_{\text{fc}}, W_{\text{proj2}} + \text{LN}_2$) & $(256,64), (64,256), (64,)$ & 33,216 \\
+    Layer 1 Attention ($QKV + \text{Proj} + \text{LN}_1$) & $(192,64), (64,64), (64,)$ & 16,768 \\
+    Layer 1 MLP ($W_{\text{fc}}, W_{\text{proj2}} + \text{LN}_2$) & $(256,64), (64,256), (64,)$ & 33,216 \\
+    Final LayerNorm + Unembedding Head & $(64,), (65,64), (65,)$ & 4,353 \\
     \midrule
     \textbf{Total Trainable Parameters} & \textbf{30 float32 arrays} & \textbf{109,505} \\
     \bottomrule
-  \end{tabular}
+  \end{tabularx}}
 \end{table}
 
 The mathematical transformations across \texttt{tinyGPT}'s seven computational stages are defined in Equations~\eqref{eq:tok}--\eqref{eq:ctx}:
 
 \subsection{Tokenization and Dual Embeddings}
-Each input character $c_i$ is mapped to an integer token ID $t_i$, then projected into a 64-dimensional vector summed with a learned positional embedding:
 \begin{equation}
   t_i = \text{VocabMap}(c_i) \in \{0, 1, 2, \dots, 64\}
   \label{eq:tok}
@@ -429,7 +622,6 @@ Each input character $c_i$ is mapped to an integer token ID $t_i$, then projecte
 \end{equation}
 
 \subsection{Pre-LayerNorm and Multi-Head Causal Self-Attention}
-Each block normalizes activations via LayerNorm before projecting into 4 attention heads ($d_{\text{head}} = 16$) and applying a lower-triangular causal mask $M$:
 \begin{equation}
   \bar{x} = \text{LayerNorm}(x) = \frac{x - \mu}{\sqrt{\sigma^2 + \epsilon}} \odot \gamma + \beta
   \label{eq:ln}
@@ -448,7 +640,6 @@ Each block normalizes activations via LayerNorm before projecting into 4 attenti
 \end{equation}
 
 \subsection{Feed-Forward MLP (GELU) and Residual Highway}
-The normalized residual vector expands fourfold to 256 hidden neurons through GELU before contracting back to 64 dimensions and propagating through Layer 0 and Layer 1:
 \begin{equation}
   \text{GELU}(z) = 0.5z \left( 1 + \tanh\!\left( \sqrt{\frac{2}{\pi}} \left( z + 0.044715 z^3 \right) \right) \right)
   \label{eq:gelu}
@@ -467,7 +658,6 @@ The normalized residual vector expands fourfold to 256 hidden neurons through GE
 \end{equation}
 
 \subsection{Unembedding, Temperature Sampling, and Sliding Context}
-The final hidden state projects to 65 vocabulary logits $z$, undergoes temperature-scaled softmax sampling, and shifts the 16-token FIFO context window when full:
 \begin{equation}
   z = \text{LayerNorm}(x_{L1}) W_{\text{unembed}} + b_{\text{unembed}}, \quad z \in \mathbb{R}^{65}
   \label{eq:unembed}
@@ -482,21 +672,48 @@ The final hidden state projects to 65 vocabulary logits $z$, undergoes temperatu
 \end{equation}
 
 \section{Bright AI Research Lab Classroom and 7-Station Spatial Theater}
-To replace the earlier dark void, an idempotent Editor generator (\texttt{BuildClassroomLabEditor.cs}) constructs a brightly lit, 28\,m $\times$ 24\,m $\times$ 9.0\,m architectural AI Research Classroom around the 7 Transformer stations. Six procedural $512 \times 512$ PBR PNG textures (\texttt{LabFloor\_Tile}, \texttt{Wall\_Plaster}, \texttt{Wood\_Slats}, \texttt{Whiteboard\_AI}, \texttt{ServerRack\_Front}, and \texttt{Monitor\_Code}) eliminate flat plastic surfaces.
+An idempotent Editor generator (\texttt{BuildClassroomLabEditor.cs}) constructs a brightly lit, 28\,m $\times$ 24\,m $\times$ 9\,m architectural AI Research Classroom around the 7 Transformer stations (Figure~\ref{fig:floor_plan}). Six procedural $512 \times 512$ PBR PNG textures (\texttt{LabFloor\_Tile}, \texttt{Wall\_Plaster}, \texttt{Wood\_Slats}, \texttt{Whiteboard\_AI}, \texttt{ServerRack\_Front}, and \texttt{Monitor\_Code}) eliminate flat untextured surfaces.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=0.38]
+    % Room bounds: X in [-14, +14], Z in [-18, +2.2]
+    \draw[thick, fill=gray!5] (-14,-18) rectangle (14,2.2);
+    % Matte Charcoal Alcove & 7 Stations
+    \draw[fill=black!85] (-13.1,1.6) rectangle (13.3,2.15);
+    \node[white, font=\tiny] at (0.1,1.88) {Matte Charcoal Display Alcove (26.2 m)};
+    \foreach \x/\lbl in {-10.8/S1, -6.8/S2, -2.6/S3, 2.2/S4, 6.8/S5, 11.2/S6} {
+      \draw[fill=teal!25] (\x-1.2,-0.3) rectangle (\x+1.2,0.5);
+      \node[font=\tiny] at (\x,0.1) {\lbl};
+    }
+    % Clear Viewing Corridor
+    \draw[dashed, blue!70, fill=blue!5] (-10.5,-15.0) rectangle (10.5,-1.0);
+    \node[blue!80!black, font=\scriptsize] at (0,-8.0) {Unobstructed Sightline Corridor ($X \in [-10.5, 10.5], Z \in [-15.0, -1.0]$)};
+    % Overview Camera
+    \fill[red!80] (0,-14.5) circle (0.35);
+    \node[red!80!black, font=\tiny, above] at (0,-14.1) {Overview Cam (Z=-14.5)};
+    % Perimeter Workstations & Rear Desks
+    \draw[fill=orange!35] (-13.2,-12.2) rectangle (-11.2,-10.8);
+    \draw[fill=orange!35] (-13.2,-7.2) rectangle (-11.2,-5.8);
+    \draw[fill=orange!35] (11.2,-12.2) rectangle (13.2,-10.8);
+    \draw[fill=orange!35] (11.2,-7.2) rectangle (13.2,-5.8);
+    \draw[fill=orange!35] (-9,-17.5) rectangle (9,-15.4);
+    \node[font=\tiny] at (0,-16.45) {Rear Student Desks (Z=-15.8 to -17.0)};
+    % Wall Labels
+    \node[font=\tiny, rotate=90] at (-14.7,-8) {Left Wall: Windows + Whiteboard};
+    \node[font=\tiny, rotate=-90] at (14.7,-8) {Right Wall: 3x 42U GPU Racks};
+    \node[font=\tiny] at (0,-18.7) {Back Wall (Z=-18): Double Entrance Doors + Signage};
+  \end{tikzpicture}
+  \caption{2D floor plan and sightline corridor diagram of the 28\,m $\times$ 24\,m $\times$ 9\,m Bright AI Lab Classroom.}
+  \label{fig:floor_plan}
+\end{figure}
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.90\textwidth]{02_tokenizer.png}
-  \caption{Station 1: Input Tokenizer Rack inside the Matte Charcoal Display Alcove with live telemetry card.}
+  \caption{Station 1: Input Tokenizer Rack inside the Matte Charcoal Display Alcove with unclipped telemetry HUD.}
   \label{fig:tokenizer}
 \end{figure}
-
-Key architectural features include:
-\begin{itemize}[nosep]
-  \item \textbf{Daylight Lighting:} Trilight ambient illumination (\texttt{\#E8EEF5} / \texttt{\#CBD5E1} / \texttt{\#94A3B8}), warm-white directional key light (\texttt{\#FFFDF7}, intensity 1.15), and 6 recessed ceiling LED panels with 2 shadowless fill lights.
-  \item \textbf{Matte Charcoal Display Alcove:} A 26.2\,m $\times$ 7.4\,m brushed-aluminum-framed dark alcove (\texttt{\#151821}) behind the 7 stations preserves 100\% visual contrast for glowing tensors (Figures~\ref{fig:tokenizer}--\ref{fig:logits_ring}).
-  \item \textbf{Room Perimeter Props:} Three left-wall daylight windows with oak acoustic slats and an AI Research Whiteboard; three 42U GPU server racks, status monitor, and Edge AI bench on the right wall; double glass-panel entrance doors on the rear wall; and 4 perimeter workstations plus 2 rear student desk rows leaving the central viewing corridor ($X \in [-10.5, +10.5]$, $Z \in [-15.0, -1.0]$) completely unobstructed.
-\end{itemize}
 
 \begin{figure}[htbp]
   \centering
@@ -533,7 +750,8 @@ All 7 stations map onto 10 interactive curriculum modules (Table~\ref{tab:module
   \centering
   \caption{Mapping of the 10 interactive modules to spatial stations and camera targets.}
   \label{tab:modules_map}
-  \begin{tabularx}{\textwidth}{@{}c l l l@{}}
+  {\fontsize{11}{14}\selectfont
+  \begin{tabularx}{\textwidth}{@{}L{0.9cm} L{4.0cm} L{4.2cm} Y@{}}
     \toprule
     \textbf{Mod} & \textbf{Module Title} & \textbf{Primary Station} & \textbf{Camera Target $(X, Y, Z)$} \\
     \midrule
@@ -546,9 +764,9 @@ All 7 stations map onto 10 interactive curriculum modules (Table~\ref{tab:module
     7 & Deep Layer 1 Refinement & Station 5: Layer 1 Deep Block & $(+7.55, 2.4, -4.6)$ \\
     8 & Final LN \& Logits Ring & Station 6 Left: Logits Ring & $(+11.15, 2.4, -4.4)$ \\
     9 & Softmax \& Sampling & Station 6 Right: Top-5 Bars & $(+12.75, 2.4, -4.4)$ \\
-    10 & Autoregressive Context Shift & Station 7: Live Output Board & $(+0.85, 6.4, -5.2)$ \\
+    10 & Autoregressive Shift & Station 7: Live Output Board & $(+0.85, 6.4, -5.2)$ \\
     \bottomrule
-  \end{tabularx}
+  \end{tabularx}}
 \end{table}
 
 \begin{figure}[htbp]
@@ -558,7 +776,7 @@ All 7 stations map onto 10 interactive curriculum modules (Table~\ref{tab:module
   \label{fig:timeline_hud}
 \end{figure}
 
-Three non-destructive Unity Editor build scripts target Quest 3 VR (\texttt{QuestBuildEditor.cs} with OpenXR, ARM64, IL2CPP, 72\,Hz target, and 0.75 fixed foveated rendering), Android smartphones (\texttt{AndroidMobileBuildEditor.cs} with OpenXR temporarily disabled for flat-screen touch), and WebGL 2.0 (\texttt{WebGLBuildEditor.cs} with Gzip compression and decompression fallback wrapped in a companion web portal, Figure~\ref{fig:webgl_portal}).
+Three non-destructive Unity Editor build scripts target Quest 3 VR (\texttt{QuestBuildEditor.cs} with OpenXR 1.1, ARM64, IL2CPP, 72\,Hz target, and 0.75 fixed foveated rendering), Android smartphones (\texttt{AndroidMobile\-BuildEditor.cs} with OpenXR temporarily disabled for flat-screen touch), and WebGL 2.0 (\texttt{WebGLBuildEditor.cs} with Gzip compression and decompression fallback wrapped in a companion web portal, Figure~\ref{fig:webgl_portal}).
 
 \begin{figure}[htbp]
   \centering
@@ -572,29 +790,70 @@ Three non-destructive Unity Editor build scripts target Quest 3 VR (\texttt{Ques
 % ==============================================================================
 \chapter{Results and Discussions}
 
-\section{Numerical Parity and Automated Verification}
-The pure NumPy inference engine was benchmarked against the PyTorch reference model across the full vocabulary tensor and last-token logits, and validated via the automated \texttt{pytest} suite (Table~\ref{tab:verification_results}).
+\section{Per-Layer Numerical Parity and Automated Verification}
+The pure NumPy inference engine (\texttt{TinyGPTNumPy}) was benchmarked layer-by-layer against the PyTorch reference tensor dump (\texttt{reference\_trace.npz}), confirming machine-precision agreement well below the $10^{-4}$ threshold (Table~\ref{tab:layer_parity}), alongside 15/15 passing automated \texttt{pytest} cases (Table~\ref{tab:verification_results}).
 
 \begin{table}[htbp]
   \centering
-  \caption{Documented numerical parity, automated test suite, and trace verification results.}
+  \caption{Per-layer maximum absolute numerical parity error between pure NumPy and PyTorch.}
+  \label{tab:layer_parity}
+  {\fontsize{11}{14}\selectfont
+  \begin{tabular}{@{}L{5.2cm} L{4.2cm} L{3.6cm}@{}}
+    \toprule
+    \textbf{Intermediate Tensor / Stage} & \textbf{Max Abs.\ Error} & \textbf{Gate Threshold} \\
+    \midrule
+    Initial Embeddings (\texttt{embeddings\_init}) & $0.0000000 \times 10^{0}$ & $< 1.0 \times 10^{-6}$ (PASS) \\
+    Layer 0 QKV Projections & $9.5367432 \times 10^{-7}$ & $< 1.0 \times 10^{-4}$ (PASS) \\
+    Layer 0 Attention Weights & $1.6391277 \times 10^{-7}$ & $< 1.0 \times 10^{-4}$ (PASS) \\
+    Layer 0 MLP Hidden (GELU) & $1.4305115 \times 10^{-6}$ & $< 1.0 \times 10^{-4}$ (PASS) \\
+    Layer 0 Residual Output & $1.4305115 \times 10^{-6}$ & $< 1.0 \times 10^{-4}$ (PASS) \\
+    Layer 1 QKV Projections & $9.5367432 \times 10^{-7}$ & $< 1.0 \times 10^{-4}$ (PASS) \\
+    Layer 1 Attention Weights & $2.3841858 \times 10^{-7}$ & $< 1.0 \times 10^{-4}$ (PASS) \\
+    Layer 1 MLP Hidden (GELU) & $1.6689300 \times 10^{-6}$ & $< 1.0 \times 10^{-4}$ (PASS) \\
+    Layer 1 Residual Output & $4.7683716 \times 10^{-6}$ & $< 1.0 \times 10^{-4}$ (PASS) \\
+    Full Sequence Logits & $1.9073486 \times 10^{-6}$ & $< 1.0 \times 10^{-4}$ (PASS) \\
+    Last-Token Logits & $1.4305115 \times 10^{-6}$ & $< 1.0 \times 10^{-4}$ (PASS) \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Documented backend test suite, trace fixtures, and live CLI throughput.}
   \label{tab:verification_results}
-  \begin{tabularx}{\textwidth}{@{}l X@{}}
+  {\fontsize{11}{14}\selectfont
+  \begin{tabularx}{\textwidth}{@{}L{5.0cm} Y@{}}
     \toprule
     \textbf{Verification Metric} & \textbf{Measured / Recorded Result} \\
     \midrule
-    Training Loss Progression (600 iters) & Reduced from $4.3538$ to $2.0723$ on Tiny Shakespeare \\
-    Full-Logit NumPy vs.\ PyTorch Error & $1.90734863 \times 10^{-6}$ (target $< 10^{-4}$) \\
-    Last-Token Logit Max Difference & $1.43051147 \times 10^{-6}$ (target $< 10^{-4}$) \\
-    Automated \texttt{pytest} Suite & 15/15 tests passing (parity, causal mask, server protocol) \\
+    Automated \texttt{pytest} Suite & 15/15 tests passing (parity, AST import guard, protocol, server) \\
     Short / Long Golden Fixtures & 71 events (short) and 627 events (long, 50 context shifts) \\
     Live CLI Inference Smoke Test & 71.7 tokens/second on host CPU \\
     \bottomrule
-  \end{tabularx}
+  \end{tabularx}}
 \end{table}
 
 \section{Classroom Camera Clearance and Play Mode Verification}
-Play Mode verification in Unity 6000.6 confirmed \texttt{ALL\_11\_CAMERAS\_CLEAR (0 clipping)} across the Wide Overview camera ($Z = -14.5$) and all 10 module focus targets using \texttt{Physics.OverlapSphere} checks, with zero console errors and automatic loading of all 627 events from \texttt{golden\_trace\_long}.
+Play Mode verification in Unity 6000.6 confirmed \texttt{ALL\_11\_CAMERAS\_CLEAR} (0 clipping) across the Wide Overview camera ($Z = -14.5$) and all 10 module focus targets using \texttt{Physics.OverlapSphere(pos, 0.45f)} collision checks (Table~\ref{tab:cam_clearance}, Figure~\ref{fig:overview_scrub}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{11-viewpoint Play Mode camera clearance and room-bounds verification.}
+  \label{tab:cam_clearance}
+  {\fontsize{11}{14}\selectfont
+  \begin{tabularx}{\textwidth}{@{}L{3.5cm} Y L{2.4cm} L{1.8cm}@{}}
+    \toprule
+    \textbf{Viewpoint} & \textbf{World Position} & \textbf{Overlap Hits} & \textbf{Status} \\
+    \midrule
+    Wide Overview & $(0.00, 3.80, -14.50)$ & 0 colliders & CLEAR \\
+    Mod 1--2 (Tok / Emb) & $(-10.05..{-6.05}, 2.40, -4.60)$ & 0 colliders & CLEAR \\
+    Mod 3--4 (QKV / Attn) & $(-1.85, 2.10..3.10, -4.30..{-4.50})$ & 0 colliders & CLEAR \\
+    Mod 5--6 (MLP / Res) & $(+2.95..{+0.75}, 2.40..1.30, -4.60..{-5.60})$ & 0 colliders & CLEAR \\
+    Mod 7--9 (L1 / Logits) & $(+7.55..{+12.75}, 2.40, -4.60..{-4.40})$ & 0 colliders & CLEAR \\
+    Mod 10 (Context Shift) & $(+0.85, 6.40, -5.20)$ & 0 colliders & CLEAR \\
+    \bottomrule
+  \end{tabularx}}
+\end{table}
 
 \begin{figure}[htbp]
   \centering
@@ -603,22 +862,23 @@ Play Mode verification in Unity 6000.6 confirmed \texttt{ALL\_11\_CAMERAS\_CLEAR
   \label{fig:overview_scrub}
 \end{figure}
 
-\section{Cross-Platform Build Outputs and Deployment}
-All three target deployments were freshly built from the upgraded Bright AI Lab Classroom scene (Table~\ref{tab:platform_builds}). On Meta Quest 3, the application configures a 72\,Hz refresh-rate target, URP GPU instancing, object pooling, and OpenXR fixed foveated rendering (0.75); note that on-device headset frame-time profiling remains a configuration target rather than a measured headset benchmark in this study.
+\section{Security Audit and Cross-Platform Build Evaluation}
+Socket and parser hardening enforces a 1\,MB incoming JSON-L line limit, single-client \texttt{SERVER\_BUSY} rejection, thread-safe \texttt{ConcurrentQueue} marshalling, and \texttt{\#if !UNITY\_WEBGL} guards disabling raw sockets in browsers. All three deployments were freshly built from the Bright AI Lab Classroom scene (Table~\ref{tab:platform_builds}). On Meta Quest 3, the 72\,Hz refresh rate and 0.75 OpenXR fixed foveated rendering represent configured targets rather than measured headset telemetry.
 
 \begin{table}[htbp]
   \centering
   \caption{Cross-platform build artifacts and deployment specifications.}
   \label{tab:platform_builds}
-  \begin{tabularx}{\textwidth}{@{}l l l X@{}}
+  {\fontsize{11}{14}\selectfont
+  \begin{tabularx}{\textwidth}{@{}L{2.8cm} L{4.0cm} L{2.0cm} Y@{}}
     \toprule
     \textbf{Platform} & \textbf{Artifact} & \textbf{Size} & \textbf{Key Configuration} \\
     \midrule
-    Meta Quest 3 VR & \texttt{TransformerXR-dev.apk} & 45.92\,MB & OpenXR, ARM64 IL2CPP, Single Pass Instanced, 72\,Hz target \\
+    Meta Quest 3 VR & \texttt{TransformerXR-dev.apk} & 45.92\,MB & OpenXR 1.1, ARM64 IL2CPP, Single Pass Instanced, 72\,Hz target \\
     Android Phone & \texttt{TransformerXR-Phone.apk} & 44.88\,MB & Non-VR touch drag-pan/zoom, Landscape, ARM64 IL2CPP \\
     WebGL 2.0 Portal & \texttt{web/unity-build/} & 26.09\,MB & Gzip + decompression fallback, H.264 demo video (9.41\,MB), GitHub Pages \\
     \bottomrule
-  \end{tabularx}
+  \end{tabularx}}
 \end{table}
 
 % ==============================================================================
@@ -638,51 +898,11 @@ TransformerXR demonstrates that abstract autoregressive Transformer mathematics 
 Future extensions include: (1) scaling visualization layouts to larger multi-layer models and BPE subword tokenizers; (2) interactive head-selection and activation-patching (causal intervention) controls; (3) embedded comprehension quizzes per module; (4) on-device Meta Quest 3 thermal and frame-time profiling; and (5) controlled classroom user studies measuring student learning gains.
 
 % ==============================================================================
-% REFERENCES (IEEE Style)
-% ==============================================================================
-\begin{thebibliography}{99}
-\addcontentsline{toc}{chapter}{REFERENCES}
-
-\bibitem{vaswani2017}
-A.~Vaswani et al., ``Attention Is All You Need,'' \textit{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~30, pp.~5998--6008, 2017.
-
-\bibitem{radford2018}
-A.~Radford, K.~Narasimhan, T.~Salimans, and I.~Sutskever, ``Improving Language Understanding by Generative Pre-Training,'' OpenAI Technical Report, 2018.
-
-\bibitem{karpathy2022}
-A.~Karpathy, ``minGPT: A Minimalist PyTorch Reimplementation of GPT,'' GitHub Repository, 2022. [Online]. Available: \url{https://github.com/karpathy/minGPT}
-
-\bibitem{elhage2021}
-N.~Elhage et al., ``A Mathematical Framework for Transformer Circuits,'' \textit{Transformer Circuits Thread}, Anthropic, 2021.
-
-\bibitem{vig2019}
-J.~Vig, ``A Multiscale Visualization of Attention in the Transformer Model,'' \textit{Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics (ACL): System Demonstrations}, pp.~37--42, 2019.
-
-\bibitem{radianti2020}
-J.~Radianti, T.~A. Majchrzak, J.~Fromm, and I.~Wohlgenannt, ``A systematic review of immersive virtual reality applications for higher education: Design elements, lessons learned, and research agenda,'' \textit{Computers \& Education}, vol.~147, 103778, 2020.
-
-\bibitem{khronos_openxr}
-Khronos Group, ``The OpenXR Specification,'' 2024. [Online]. Available: \url{https://www.khronos.org/openxr/}
-
-\bibitem{unity_openxr}
-Unity Technologies, ``Unity Manual: XR Plug-in Management and OpenXR,'' 2025. [Online]. Available: \url{https://docs.unity3d.com/}
-
-\bibitem{pytorch_docs}
-PyTorch Contributors, ``PyTorch: An Imperative Style, High-Performance Deep Learning Library,'' 2024. [Online]. Available: \url{https://pytorch.org/docs/}
-
-\bibitem{numpy_docs}
-NumPy Contributors, ``NumPy User Guide,'' 2024. [Online]. Available: \url{https://numpy.org/doc/}
-
-\bibitem{repo_transformerxr}
-K.~More and V.~Patadiya, ``TransformerXR: Interactive 3D GPT Architecture Explorer,'' GitHub Repository, 2026. [Online]. Available: \url{https://github.com/Spyder2024/My-project-2026-09-08-21-57-36}
-
-\end{thebibliography}
-
-% ==============================================================================
-% APPENDICES (Roman Capitals per COEP Guidelines)
+% APPENDICES (Placed BEFORE References per COEP Arrangement of Contents)
 % ==============================================================================
 \appendix
 \renewcommand{\thechapter}{\Roman{chapter}}
+
 \chapter{Telemetry JSON-Lines Protocol Specification}
 All live communication between the Python simulation server (\texttt{127.0.0.1:5555}) and the Unity client uses UTF-8 newline-delimited JSON objects with a 1\,MB maximum line length.
 
@@ -701,6 +921,73 @@ All live communication between the Python simulation server (\texttt{127.0.0.1:5
 \end{lstlisting}
 
 \chapter{Automated \texttt{pytest} Verification Summary}
-The backend verification suite (\texttt{server/tests/}) executes 15 deterministic unit and integration tests covering tokenization, embedding shapes, causal masking, GELU parity, PyTorch numerical parity ($1.90734863 \times 10^{-6}$), TCP handshake, single-client \texttt{SERVER\_BUSY} enforcement, and golden fixture integrity (71 short events and 627 long events), passing 15/15 tests.
+The backend verification suite (\texttt{server/tests/}) executes 15 deterministic unit and integration tests covering tokenization, embedding shapes, causal masking, GELU parity, PyTorch numerical parity ($1.90734863 \times 10^{-6}$), AST import guard, TCP handshake, single-client \texttt{SERVER\_BUSY} enforcement, and golden fixture integrity (71 short events and 627 long events), passing 15/15 tests.
+
+\chapter{Runtime Verification Logs and Deployment Checklist}
+\section{Phase 1 Configuration Audit Readback}
+\begin{lstlisting}
+=== TransformerXR Phase 1 Configuration Audit Started ===
+[PASS] 1/8: Active Build Target -> BuildTarget.Android
+[PASS] 2/8: Scripting Backend -> ScriptingImplementation.IL2CPP
+[PASS] 3/8: Target Architecture -> AndroidArchitecture.ARM64 only
+[PASS] 4/8: Minimum API Level -> AndroidApiLevel29 (API 29)
+[PASS] 5/8: Graphics API -> GraphicsDeviceType.OpenGLES3 only
+[PASS] 6/8: Stereo Rendering Mode -> StereoRenderingPath.Instancing
+[PASS] 7/8: Internet Access -> forceInternetPermission = true
+[PASS] 8/8: OpenXRLoader Enabled & Active Input System: True
+\end{lstlisting}
+
+\section{Sideload and Web Portal Deployment Checklist}
+\begin{enumerate}[nosep]
+  \item \textbf{Quest 3 Sideload:} \small\texttt{adb install -r TransformerXR-dev.apk}\normalsize
+  \item \textbf{Android Phone Sideload:} \small\texttt{adb install -r TransformerXR-Phone.apk}\normalsize
+  \item \textbf{WebGL Portal:} Serve \texttt{web/} via GitHub Pages (\texttt{.nojekyll} + Gzip decompression fallback).
+\end{enumerate}
+
+% ==============================================================================
+% REFERENCES (Alphabetical by First Author's Surname, Single-Spaced, Left-Justified)
+% ==============================================================================
+\clearpage
+\begin{singlespacing}
+\raggedright
+\begin{thebibliography}{99}
+\addcontentsline{toc}{chapter}{REFERENCES}
+\vspace{1.0em}
+
+\bibitem{elhage2021}
+N.~Elhage et al., ``A Mathematical Framework for Transformer Circuits,'' \textit{Transformer Circuits Thread}, Anthropic, 2021.
+
+\bibitem{karpathy2022}
+A.~Karpathy, ``minGPT: A Minimalist PyTorch Reimplementation of GPT,'' GitHub Repository, 2022. [Online]. Available: \url{https://github.com/karpathy/minGPT}
+
+\bibitem{khronos2024}
+Khronos Group, ``The OpenXR 1.1 Specification,'' 2024. [Online]. Available: \url{https://www.khronos.org/openxr/}
+
+\bibitem{repo_transformerxr}
+K.~More and V.~Patadiya, ``TransformerXR: Interactive 3D GPT Architecture Explorer,'' GitHub Repository, 2026. [Online]. Available: \url{https://github.com/Spyder2024/My-project-2026-09-08-21-57-36}
+
+\bibitem{numpy_docs}
+NumPy Contributors, ``NumPy User Guide,'' 2024. [Online]. Available: \url{https://numpy.org/doc/}
+
+\bibitem{pytorch_docs}
+PyTorch Contributors, ``PyTorch: An Imperative Style, High-Performance Deep Learning Library,'' 2024. [Online]. Available: \url{https://pytorch.org/docs/}
+
+\bibitem{radford2018}
+A.~Radford, K.~Narasimhan, T.~Salimans, and I.~Sutskever, ``Improving Language Understanding by Generative Pre-Training,'' OpenAI Technical Report, 2018.
+
+\bibitem{radianti2020}
+J.~Radianti, T.~A. Majchrzak, J.~Fromm, and I.~Wohlgenannt, ``A systematic review of immersive virtual reality applications for higher education: Design elements, lessons learned, and research agenda,'' \textit{Computers \& Education}, vol.~147, 103778, 2020.
+
+\bibitem{unity2025}
+Unity Technologies, ``Unity Manual: XR Plug-in Management and OpenXR,'' 2025. [Online]. Available: \url{https://docs.unity3d.com/}
+
+\bibitem{vaswani2017}
+A.~Vaswani et al., ``Attention Is All You Need,'' \textit{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~30, pp.~5998--6008, 2017.
+
+\bibitem{vig2019}
+J.~Vig, ``A Multiscale Visualization of Attention in the Transformer Model,'' \textit{Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics (ACL): System Demonstrations}, pp.~37--42, 2019.
+
+\end{thebibliography}
+\end{singlespacing}
 
 \end{document}

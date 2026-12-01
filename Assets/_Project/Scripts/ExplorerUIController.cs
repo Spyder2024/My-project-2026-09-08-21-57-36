@@ -759,12 +759,12 @@ public sealed class ExplorerUIController : MonoBehaviour
         InitStyles();
         UpdateLiveReadout();
 
-        // 1920x1080 Reference Scaling (Match Width or Height 0.5)
+        // 1920x1080 Reference Scaling (Fit inside viewport so top/bottom never clip)
         float nativeW = 1920f;
         float nativeH = 1080f;
         float scaleX = (float)Screen.width / nativeW;
         float scaleY = (float)Screen.height / nativeH;
-        float scale = Mathf.Pow(scaleX, 0.5f) * Mathf.Pow(scaleY, 0.5f);
+        float scale = Mathf.Min(scaleX, scaleY);
         float offsetX = (Screen.width - nativeW * scale) * 0.5f;
         float offsetY = (Screen.height - nativeH * scale) * 0.5f;
 

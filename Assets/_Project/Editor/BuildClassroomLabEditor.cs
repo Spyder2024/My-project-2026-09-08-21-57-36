@@ -332,7 +332,7 @@ public static class BuildClassroomLabEditor
         // Upper Wall Signage Plaque
         var signObj = new GameObject("Entrance_Signage_Plaque");
         signObj.transform.SetParent(entrance.transform, false);
-        signObj.transform.position = new Vector3(0f, 3.6f, 0.05f);
+        signObj.transform.localPosition = new Vector3(0f, 3.6f, 0.05f);
         CreateBox("Sign_Back", signObj.transform, Vector3.zero, new Vector3(7.5f, 0.7f, 0.08f), matDarkSteel);
 
         var lbl = new GameObject("Sign_Text");
