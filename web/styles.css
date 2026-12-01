@@ -648,3 +648,20 @@ code {
   color: #f8fafc;
   line-height: 1.4;
 }
+
+/* Demo Walkthrough Video Card */
+.video-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.demo-video-player {
+  width: 100%;
+  max-height: 560px;
+  border-radius: 10px;
+  background: #000;
+  display: block;
+}
