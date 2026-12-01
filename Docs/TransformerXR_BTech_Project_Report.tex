@@ -17,7 +17,9 @@
 \usepackage{tabularx}
 \usepackage{longtable}
 \usepackage{array}
+\usepackage{float}
 \usepackage{caption}
+\raggedbottom
 \usepackage{fancyhdr}
 \usepackage{titlesec}
 \usepackage{enumitem}
@@ -376,12 +378,12 @@ The primary objectives of TransformerXR are:
 
 Table~\ref{tab:req_matrix} formalizes the system's functional and non-functional requirements, while Table~\ref{tab:co_mapping} maps project deliverables to B.Tech Course Outcomes.
 
-\begin{table}[htbp]
+\begin{table}[H]
   \centering
   \caption{Functional and non-functional requirements specification for TransformerXR.}
   \label{tab:req_matrix}
-  {\fontsize{11}{14}\selectfont
-  \begin{tabularx}{\textwidth}{@{}L{2.8cm} L{3.4cm} Y@{}}
+  {\fontsize{10.5}{13}\selectfont
+  \begin{tabularx}{\textwidth}{@{}L{2.7cm} L{3.4cm} Y@{}}
     \toprule
     \textbf{Category} & \textbf{Requirement ID} & \textbf{Target Specification} \\
     \midrule
@@ -396,12 +398,14 @@ Table~\ref{tab:req_matrix} formalizes the system's functional and non-functional
   \end{tabularx}}
 \end{table}
 
-\begin{table}[htbp]
+\vspace{8pt}
+
+\begin{table}[H]
   \centering
   \caption{Alignment of project deliverables with COEP B.Tech Course Outcomes (COs).}
   \label{tab:co_mapping}
-  {\fontsize{11}{14}\selectfont
-  \begin{tabularx}{\textwidth}{@{}L{2.0cm} L{4.2cm} Y@{}}
+  {\fontsize{10.5}{13}\selectfont
+  \begin{tabularx}{\textwidth}{@{}L{1.9cm} L{4.1cm} Y@{}}
     \toprule
     \textbf{Outcome} & \textbf{Competency} & \textbf{TransformerXR Implementation Evidence} \\
     \midrule
@@ -414,7 +418,7 @@ Table~\ref{tab:req_matrix} formalizes the system's functional and non-functional
 \end{table}
 
 \section{Organization of the Report}
-Chapter 2 reviews relevant literature in Transformer architectures, mechanistic interpretability, and VR pedagogy. Chapter 3 details the compute-split system architecture, mathematical derivations, Bright AI Lab Classroom design, and cross-platform build pipelines. Chapter 4 presents numerical parity results, automated test logs, classroom camera clearance verification, and multi-platform build evaluations. Chapter 5 summarizes conclusions and future research directions, followed by Appendices I--III and alphabetical References.
+Chapter 2 reviews relevant literature in Transformer architectures, mechanistic interpretability, and VR pedagogy. Chapter 3 details the compute-split system architecture, mathematical derivations, Bright AI Lab Classroom design, and cross-platform build pipelines. Chapter 4 presents numerical parity results, automated test logs, classroom camera clearance verification, and multi-platform build evaluations. Chapter 5 summarizes conclusions and future research directions, followed by alphabetical References.
 
 % ==============================================================================
 % CHAPTER 2: REVIEW OF RELEVANT LITERATURE
@@ -523,7 +527,7 @@ TransformerXR decouples mathematical inference from real-time 3D rendering using
   \label{fig:seq_diagram}
 \end{figure}
 
-\begin{table}[htbp]
+\begin{table}[H]
   \centering
   \caption{Core runtime components and responsibilities in TransformerXR.}
   \label{tab:arch_components}
@@ -544,9 +548,11 @@ TransformerXR decouples mathematical inference from real-time 3D rendering using
   \end{tabularx}}
 \end{table}
 
+\vspace{10pt}
+
 Table~\ref{tab:stack_adr} summarizes the architectural decision record justifying our technology stack over alternative engines and protocols.
 
-\begin{table}[htbp]
+\begin{table}[H]
   \centering
   \caption{Technology stack architectural decision record (ADR).}
   \label{tab:stack_adr}
@@ -865,12 +871,12 @@ Play Mode verification in Unity 6000.6 confirmed \texttt{ALL\_11\_CAMERAS\_CLEAR
 \section{Security Audit and Cross-Platform Build Evaluation}
 Socket and parser hardening enforces a 1\,MB incoming JSON-L line limit, single-client \texttt{SERVER\_BUSY} rejection, thread-safe \texttt{ConcurrentQueue} marshalling, and \texttt{\#if !UNITY\_WEBGL} guards disabling raw sockets in browsers. All three deployments were freshly built from the Bright AI Lab Classroom scene (Table~\ref{tab:platform_builds}). On Meta Quest 3, the 72\,Hz refresh rate and 0.75 OpenXR fixed foveated rendering represent configured targets rather than measured headset telemetry.
 
-\begin{table}[htbp]
+\begin{table}[H]
   \centering
   \caption{Cross-platform build artifacts and deployment specifications.}
   \label{tab:platform_builds}
   {\fontsize{11}{14}\selectfont
-  \begin{tabularx}{\textwidth}{@{}L{2.8cm} L{4.0cm} L{2.0cm} Y@{}}
+  \begin{tabularx}{\textwidth}{@{}L{2.6cm} L{4.8cm} L{1.9cm} Y@{}}
     \toprule
     \textbf{Platform} & \textbf{Artifact} & \textbf{Size} & \textbf{Key Configuration} \\
     \midrule
@@ -896,53 +902,6 @@ TransformerXR demonstrates that abstract autoregressive Transformer mathematics 
 
 \section{Future Scope}
 Future extensions include: (1) scaling visualization layouts to larger multi-layer models and BPE subword tokenizers; (2) interactive head-selection and activation-patching (causal intervention) controls; (3) embedded comprehension quizzes per module; (4) on-device Meta Quest 3 thermal and frame-time profiling; and (5) controlled classroom user studies measuring student learning gains.
-
-% ==============================================================================
-% APPENDICES (Placed BEFORE References per COEP Arrangement of Contents)
-% ==============================================================================
-\appendix
-\renewcommand{\thechapter}{\Roman{chapter}}
-
-\chapter{Telemetry JSON-Lines Protocol Specification}
-All live communication between the Python simulation server (\texttt{127.0.0.1:5555}) and the Unity client uses UTF-8 newline-delimited JSON objects with a 1\,MB maximum line length.
-
-\section{Event Types and Schema Overview}
-\begin{lstlisting}
-{"type": "hello", "model": "tinyGPT", "d_model": 64, "n_head": 4, "n_layer": 2, "ctx": 16}
-{"type": "tokenize", "prompt": "To be", "token_ids": [32, 53, 1, 40, 43]}
-{"type": "embeddings", "token_idx": 4, "l2_norm": 7.98, "values": [...]}
-{"type": "qkv", "layer": 0, "head": 0, "q_norm": 1.42, "k_norm": 1.38, "v_norm": 0.94}
-{"type": "attn_row", "layer": 0, "head": 0, "query_pos": 4, "weights": [0.12, ...]}
-{"type": "mlp_hidden", "layer": 0, "active_count": 223, "peak": 2.569, "mean": 0.303}
-{"type": "residual", "layer": 0, "stage": "post_mlp", "values": [...]}
-{"type": "logits", "vocab_size": 65, "top_ids": [1, 43, 58, 40, 53], "logits": [...]}
-{"type": "sampled", "token_id": 1, "char": " ", "prob": 0.528, "temperature": 0.8}
-{"type": "context_shift", "evicted_char": "T", "new_context": "o be, or not to "}
-\end{lstlisting}
-
-\chapter{Automated \texttt{pytest} Verification Summary}
-The backend verification suite (\texttt{server/tests/}) executes 15 deterministic unit and integration tests covering tokenization, embedding shapes, causal masking, GELU parity, PyTorch numerical parity ($1.90734863 \times 10^{-6}$), AST import guard, TCP handshake, single-client \texttt{SERVER\_BUSY} enforcement, and golden fixture integrity (71 short events and 627 long events), passing 15/15 tests.
-
-\chapter{Runtime Verification Logs and Deployment Checklist}
-\section{Phase 1 Configuration Audit Readback}
-\begin{lstlisting}
-=== TransformerXR Phase 1 Configuration Audit Started ===
-[PASS] 1/8: Active Build Target -> BuildTarget.Android
-[PASS] 2/8: Scripting Backend -> ScriptingImplementation.IL2CPP
-[PASS] 3/8: Target Architecture -> AndroidArchitecture.ARM64 only
-[PASS] 4/8: Minimum API Level -> AndroidApiLevel29 (API 29)
-[PASS] 5/8: Graphics API -> GraphicsDeviceType.OpenGLES3 only
-[PASS] 6/8: Stereo Rendering Mode -> StereoRenderingPath.Instancing
-[PASS] 7/8: Internet Access -> forceInternetPermission = true
-[PASS] 8/8: OpenXRLoader Enabled & Active Input System: True
-\end{lstlisting}
-
-\section{Sideload and Web Portal Deployment Checklist}
-\begin{enumerate}[nosep]
-  \item \textbf{Quest 3 Sideload:} \small\texttt{adb install -r TransformerXR-dev.apk}\normalsize
-  \item \textbf{Android Phone Sideload:} \small\texttt{adb install -r TransformerXR-Phone.apk}\normalsize
-  \item \textbf{WebGL Portal:} Serve \texttt{web/} via GitHub Pages (\texttt{.nojekyll} + Gzip decompression fallback).
-\end{enumerate}
 
 % ==============================================================================
 % REFERENCES (Alphabetical by First Author's Surname, Single-Spaced, Left-Justified)
