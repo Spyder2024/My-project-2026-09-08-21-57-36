@@ -20,6 +20,8 @@
 \usepackage{float}
 \usepackage{caption}
 \raggedbottom
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
 \usepackage{fancyhdr}
 \usepackage{titlesec}
 \usepackage{enumitem}
@@ -108,44 +110,7 @@
 \begin{document}
 
 % ==============================================================================
-% 1. COVER PAGE (Strictly 1 Page, White Cover, Black Lettering, No Page Number)
-% ==============================================================================
-\begin{titlepage}
-\thispagestyle{empty}
-\begin{center}
-\vspace*{0.2cm}
-{\fontsize{16}{20}\selectfont\textbf{TRANSFORMERXR: AN IMMERSIVE VIRTUAL REALITY AND WEBGL PLATFORM FOR REAL-TIME MECHANISTIC INTERPRETABILITY OF TRANSFORMER ARCHITECTURES}\par}
-
-\vspace{0.9cm}
-{\fontsize{12}{15}\selectfont\textbf{\textit{A Project Report submitted in partial fulfillment of the\\requirements for the award of the degree of}}\par}
-
-\vspace{0.6cm}
-{\fontsize{14}{17}\selectfont\textbf{Bachelor of Technology\\in\\Robotics and Artificial Intelligence}\par}
-
-\vspace{0.6cm}
-{\fontsize{12}{15}\selectfont\textit{by}\par}
-\vspace{0.3cm}
-{\fontsize{14}{17}\selectfont\textbf{More Kshitij -- 612302037\\Patadiya Vishesh -- 612302042}\par}
-
-\vspace{0.5cm}
-{\fontsize{12}{15}\selectfont\textbf{Subject:} Augmented Reality and Virtual Reality\par}
-
-\vspace{0.6cm}
-\includegraphics[width=3.3cm]{coep_logo.png}\par
-
-\vspace{0.6cm}
-{\fontsize{14}{17}\selectfont\textbf{Department of Mechanical Engineering}\par}
-\vspace{0.15cm}
-{\fontsize{18}{21}\selectfont\textbf{COEP TECHNOLOGICAL UNIVERSITY, PUNE}\par}
-{\fontsize{14}{17}\selectfont\textbf{Shivaji Nagar, Pune -- 411005, Maharashtra}\par}
-
-\vspace{0.5cm}
-{\fontsize{14}{17}\selectfont\textbf{December, 2026}\par}
-\end{center}
-\end{titlepage}
-
-% ==============================================================================
-% 2. INSIDE COVER PAGE (Strictly 1 Page, No Header, No Page Number)
+% 1. TITLE PAGE (Strictly 1 Page, White Cover, Black Lettering, No Page Number)
 % ==============================================================================
 \begin{titlepage}
 \thispagestyle{empty}
@@ -198,49 +163,6 @@
 \begin{tabularx}{\textwidth}{@{}X X@{}}
 \textbf{Place:} Pune & \textbf{More Kshitij} (MIS: 612302037) \\[1.2cm]
 \textbf{Date:} December 2026 & \textbf{Patadiya Vishesh} (MIS: 612302042) \\
-\end{tabularx}
-
-% ==============================================================================
-% 4. CERTIFICATE (No Page Number, Generic Guide Role Only)
-% ==============================================================================
-\clearpage
-\thispagestyle{empty}
-\begin{center}
-{\fontsize{14}{18}\selectfont\textbf{CERTIFICATE}\par}
-\vspace{0.4cm}
-\includegraphics[width=2.8cm]{coep_logo.png}\par
-\end{center}
-\vspace{0.4cm}
-
-\noindent This is to certify that the project report entitled \textbf{``TransformerXR: An Immersive Virtual Reality and WebGL Platform for Real-Time Mechanistic Interpretability of Transformer Architectures''} submitted by \textbf{More Kshitij (MIS: 612302037)} and \textbf{Patadiya Vishesh (MIS: 612302042)} to \textbf{COEP Technological University, Pune} in partial fulfillment of the requirements for the award of the Degree of \textbf{Bachelor of Technology in Robotics and Artificial Intelligence} is a bonafide record of work carried out by them under our guidance and supervision. The contents of this report, in full or in parts, have not been submitted to any other Institute for the award of any Degree.
-
-\vspace{2.4cm}
-\noindent
-\begin{tabularx}{\textwidth}{@{}X X@{}}
-\textbf{Project Guide} & \textbf{Head of the Department} \\
-Department of Mechanical Engineering & Department of Mechanical Engineering \\
-COEP Technological University, Pune & COEP Technological University, Pune \\[1.2cm]
-\textbf{Date:} December 2026 & \textbf{Place:} Pune \\
-\end{tabularx}
-
-% ==============================================================================
-% 5. APPROVAL SHEET (No Page Number, Generic Roles Only)
-% ==============================================================================
-\clearpage
-\thispagestyle{empty}
-\begin{center}
-{\fontsize{14}{18}\selectfont\textbf{APPROVAL SHEET}\par}
-\end{center}
-\vspace{0.8cm}
-
-\noindent This project report entitled \textbf{``TransformerXR: An Immersive Virtual Reality and WebGL Platform for Real-Time Mechanistic Interpretability of Transformer Architectures''} by \textbf{More Kshitij (MIS: 612302037)} and \textbf{Patadiya Vishesh (MIS: 612302042)} is approved for the award of the Degree of \textbf{Bachelor of Technology in Robotics and Artificial Intelligence}.
-
-\vspace{2.5cm}
-\noindent
-\begin{tabularx}{\textwidth}{@{}X X@{}}
-\textbf{Internal Examiner} & \textbf{External Examiner} \\[1.8cm]
-\textbf{Guide(s)} & \textbf{Head of Department} \\[1.5cm]
-\textbf{Date:} December 2026 & \textbf{Place:} Pune \\
 \end{tabularx}
 
 % ==============================================================================
@@ -571,7 +493,7 @@ Table~\ref{tab:stack_adr} summarizes the architectural decision record justifyin
 \section{Dataset, Training Progression, and Mathematical Formulation}
 The \texttt{tinyGPT} model is trained in PyTorch on the Tiny Shakespeare corpus (1,115,394 bytes) using a 65-character vocabulary for 600 iterations, reducing cross-entropy loss from $4.3538$ to $2.0723$ (Figure~\ref{fig:loss_curve}). Its exact parameter breakdown across all 30 \texttt{float32} arrays in \texttt{server/weights/exported.npz} sums cleanly to \textbf{109,505} parameters (Table~\ref{tab:tinygpt_specs}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}
     \begin{axis}[
@@ -593,7 +515,7 @@ The \texttt{tinyGPT} model is trained in PyTorch on the Tiny Shakespeare corpus 
   \label{fig:loss_curve}
 \end{figure}
 
-\begin{table}[htbp]
+\begin{table}[H]
   \centering
   \caption{Exact architectural specifications and parameter breakdown of \texttt{tinyGPT} from \texttt{exported.npz}.}
   \label{tab:tinygpt_specs}
@@ -742,7 +664,7 @@ An idempotent Editor generator (\texttt{BuildClassroomLabEditor.cs}) constructs 
   \label{fig:layer1_bay}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.90\textwidth]{05_logits_ring.png}
   \caption{Station 6: Unembedding Head, 65-character Logits Ring, and Top-5 probability bars.}
@@ -752,7 +674,7 @@ An idempotent Editor generator (\texttt{BuildClassroomLabEditor.cs}) constructs 
 \section{10 Interactive Modules, Audio Narration, and Cross-Platform Builds}
 All 7 stations map onto 10 interactive curriculum modules (Table~\ref{tab:modules_map}) controllable via the timeline scrubber HUD (Figure~\ref{fig:timeline_hud}), keyboard shortcuts, or touch/VR raycasts, accompanied by 10 Indian English neural narration clips (\texttt{en-IN-PrabhatNeural}).
 
-\begin{table}[htbp]
+\begin{table}[H]
   \centering
   \caption{Mapping of the 10 interactive modules to spatial stations and camera targets.}
   \label{tab:modules_map}
@@ -775,7 +697,7 @@ All 7 stations map onto 10 interactive curriculum modules (Table~\ref{tab:module
   \end{tabularx}}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.90\textwidth]{08_timeline_scrubber.png}
   \caption{Interactive timeline scrubber and module navigation HUD inside the AI Research Classroom.}
@@ -784,7 +706,7 @@ All 7 stations map onto 10 interactive curriculum modules (Table~\ref{tab:module
 
 Three non-destructive Unity Editor build scripts target Quest 3 VR (\texttt{QuestBuildEditor.cs} with OpenXR 1.1, ARM64, IL2CPP, 72\,Hz target, and 0.75 fixed foveated rendering), Android smartphones (\texttt{AndroidMobile\-BuildEditor.cs} with OpenXR temporarily disabled for flat-screen touch), and WebGL 2.0 (\texttt{WebGLBuildEditor.cs} with Gzip compression and decompression fallback wrapped in a companion web portal, Figure~\ref{fig:webgl_portal}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.88\textwidth]{09_webgl_portal.png}
   \caption{TransformerXR WebGL 2.0 web portal featuring companion module HUD, walkthrough video, and GitHub release downloads.}
