@@ -40,10 +40,12 @@
   };
 
   let unityInstanceRef = null;
+  let unityStarted = false;
   let audioUnlocked = false;
   let currentMod = 0;
   let isPlaying = false;
   let currentAudio = null;
+  const demoVideo = document.querySelector(".demo-video-player");
 
   const audioFiles = {
     1: "audio/narration/narration_01_tokenize.mp3",
@@ -222,16 +224,24 @@
 
   function selectModule(modIndex) {
     unlockWebAudio();
+    if (demoVideo && !demoVideo.paused) {
+      demoVideo.pause();
+    }
+    if (currentAudio) {
+      currentAudio.pause();
+      currentAudio.currentTime = 0;
+    }
     updateActivePill(modIndex);
-    playWebAudioNarration(modIndex);
 
-    if (modIndex === 0) {
-      sendUnity("SetOverview");
-      sendUnity("SelectModuleFromString", "0");
+    if (unityInstanceRef) {
+      // Single audio source of truth: Unity AudioNarrator handles playback inside WebGL
+      if (modIndex === 0) {
+        sendUnity("SetOverview");
+      } else {
+        sendUnity("SelectModule", modIndex);
+      }
     } else {
-      sendUnity("SelectModule", modIndex);
-      sendUnity("SelectModuleFromString", String(modIndex));
-      sendUnity("SetModule", String(modIndex));
+      playWebAudioNarration(modIndex);
     }
   }
 
@@ -272,8 +282,14 @@
   if (audioBtn) {
     audioBtn.addEventListener("click", () => {
       unlockWebAudio();
-      playWebAudioNarration(currentMod > 0 ? currentMod : 1);
-      sendUnity("ReplayAudio");
+      if (demoVideo && !demoVideo.paused) {
+        demoVideo.pause();
+      }
+      if (unityInstanceRef) {
+        sendUnity("ReplayAudio");
+      } else {
+        playWebAudioNarration(currentMod > 0 ? currentMod : 1);
+      }
     });
   }
 
@@ -296,6 +312,9 @@
 
   launchBtn.addEventListener("click", () => {
     unlockWebAudio();
+    if (demoVideo && !demoVideo.paused) {
+      demoVideo.pause();
+    }
     overlay.classList.add("hidden");
     canvas.focus();
     // Launch directly into Module 1: Input Tokenization and start Indian English narration
@@ -307,6 +326,9 @@
   const script = document.createElement("script");
   script.src = loaderUrl;
   script.onload = () => {
+    if (window.__unityBooted || unityStarted) return;
+    window.__unityBooted = true;
+    unityStarted = true;
     createUnityInstance(canvas, config, (progress) => {
       const pct = Math.round(progress * 100);
       progressFill.style.width = `${pct}%`;

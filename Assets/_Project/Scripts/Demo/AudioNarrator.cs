@@ -35,10 +35,13 @@ public sealed class AudioNarrator : MonoBehaviour
     public string CurrentSubtitle { get; private set; } = "TransformerXR Interactive Explorer. Select any module (1-10) below or click a station.";
     public bool IsNarrating { get; private set; } = false;
     public bool IsAudioPlaying => _audioSource != null && _audioSource.isPlaying;
+    public float CurrentClipLength => (_audioSource != null && _audioSource.clip != null) ? _audioSource.clip.length : 0f;
     public int CurrentStepIndex { get; private set; } = -1;
     public int CurrentClipIndex => Mathf.Max(1, CurrentStepIndex + 1);
 
     private readonly Dictionary<string, AudioClip> _clipCache = new Dictionary<string, AudioClip>(StringComparer.OrdinalIgnoreCase);
+    private AudioClip _lastPlayedClip;
+    private float _lastPlayTime = -10f;
 
     private void Awake()
     {
@@ -104,6 +107,13 @@ public sealed class AudioNarrator : MonoBehaviour
 
         if (clip != null)
         {
+            if (clip == _lastPlayedClip && Time.unscaledTime - _lastPlayTime < 0.2f)
+            {
+                return;
+            }
+            _lastPlayedClip = clip;
+            _lastPlayTime = Time.unscaledTime;
+
             _audioSource.Stop();
             _audioSource.clip = clip;
             _audioSource.Play();

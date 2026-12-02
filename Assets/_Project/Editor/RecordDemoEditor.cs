@@ -15,12 +15,52 @@ public static class RecordDemoEditor
 {
     private const string SessionKeySubmission = "TransformerXR_RecordActive";
     private const string SessionKeyInteractive = "TransformerXR_RecordInteractiveActive";
+    private const string SessionKeyFullSubmission = "TransformerXR_RecordFullSubmissionActive";
     private const string ScenePath = "Assets/_Project/Scenes/02_TransformerTheater.unity";
     private static RecorderController s_RecorderController;
 
     static RecordDemoEditor()
     {
         EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
+    }
+
+    [MenuItem("TransformerXR/Record/Record Full Submission Video")]
+    public static void RecordFullSubmissionVideo()
+    {
+        Debug.Log("[RecordDemoEditor] Initializing FULL Uncut Submission Video recording (EditorPrefs)...");
+
+        string buildsDir = Path.Combine(Application.dataPath, "_Project/Builds");
+        if (!Directory.Exists(buildsDir))
+        {
+            Directory.CreateDirectory(buildsDir);
+        }
+
+        if (EditorSceneManager.GetActiveScene().path != ScenePath)
+        {
+            EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+        }
+
+        var runtimeObj = GameObject.Find("[ClientRuntime]");
+        if (runtimeObj != null)
+        {
+            var driver = runtimeObj.GetComponent<AutomatedDemoDriver>();
+            if (driver != null) driver.AutoRunOnStart = false;
+
+            var expUI = runtimeObj.GetComponent<ExplorerUIController>();
+            if (expUI != null) expUI.AutoPlayDemoMode = false;
+
+            var camDir = runtimeObj.GetComponent<DemoCameraDirector>();
+            if (camDir != null) camDir.AutoPlayDemoMode = false;
+
+            EditorUtility.SetDirty(runtimeObj);
+            EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
+            EditorSceneManager.SaveOpenScenes();
+        }
+
+        SessionState.SetBool(SessionKeyInteractive, false);
+        SessionState.SetBool(SessionKeySubmission, false);
+        EditorPrefs.SetBool("TransformerXR_RecordFullDemo", true);
+        EditorApplication.isPlaying = true;
     }
 
     [MenuItem("TransformerXR/Record/Record Interactive Verification")]
@@ -115,7 +155,7 @@ public static class RecordDemoEditor
                     ? "TransformerXR_InteractiveExplorer_Verify_v2"
                     : "TransformerXR_SubmissionDemo";
 
-                StartRecordingInPlayMode(outputName, isInteractive);
+                StartRecordingInPlayMode(outputName, isInteractive, false);
             }
         }
         else if (state == PlayModeStateChange.ExitingPlayMode)
@@ -126,6 +166,7 @@ public static class RecordDemoEditor
                 Debug.Log("[RecordDemoEditor] Recorder stopped on exiting Play Mode.");
             }
             s_RecorderController = null;
+            SessionState.SetBool(SessionKeyFullSubmission, false);
             SessionState.SetBool(SessionKeyInteractive, false);
             SessionState.SetBool(SessionKeySubmission, false);
 
@@ -145,7 +186,7 @@ public static class RecordDemoEditor
         }
     }
 
-    private static void StartRecordingInPlayMode(string outputFileName, bool isInteractive)
+    private static void StartRecordingInPlayMode(string outputFileName, bool isInteractive, bool isFull = false)
     {
         Debug.Log($"[RecordDemoEditor] Entered Play Mode — Configuring MovieRecorderSettings for {outputFileName}...");
 
@@ -153,8 +194,8 @@ public static class RecordDemoEditor
         {
             var controllerSettings = ScriptableObject.CreateInstance<RecorderControllerSettings>();
             controllerSettings.SetRecordModeToManual();
-            controllerSettings.FrameRate = 60.0f;
-            controllerSettings.FrameRatePlayback = FrameRatePlayback.Constant;
+            controllerSettings.FrameRate = 30.0f;
+            controllerSettings.FrameRatePlayback = FrameRatePlayback.Variable;
 
             var movieSettings = ScriptableObject.CreateInstance<MovieRecorderSettings>();
             movieSettings.name = "TransformerXR_MovieRecorder";
@@ -183,7 +224,11 @@ public static class RecordDemoEditor
             AutomatedDemoDriver.OnDemoFinished += HandleDemoFinished;
             EditorApplication.update += PollDriverCompletion;
 
-            if (isInteractive)
+            if (isFull)
+            {
+                // Handled cleanly in AutomatedDemoDriver.Start() after Awake() & GoldenFixtureLoader.Start()
+            }
+            else if (isInteractive)
             {
                 var driver = UnityEngine.Object.FindAnyObjectByType<AutomatedDemoDriver>();
                 if (driver != null)
@@ -221,6 +266,7 @@ public static class RecordDemoEditor
             Debug.Log("[RecordDemoEditor] Recorder successfully stopped.");
         }
 
+        SessionState.SetBool(SessionKeyFullSubmission, false);
         SessionState.SetBool(SessionKeyInteractive, false);
         SessionState.SetBool(SessionKeySubmission, false);
 
